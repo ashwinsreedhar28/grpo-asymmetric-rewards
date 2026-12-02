@@ -15,11 +15,11 @@ Scripts for the three training runs on Qwen3-0.6B. They use Vidhya's Step 2a cod
 
 | # | Command | Where | Time on one V100 (rough) | What it does |
 |---|---|---|---|---|
-| 1 | `python prep_data.py` | CPU | seconds | Vidhya's train/eval + a T0 easy tier (400 train, 100 eval) + 1,200 fresh warm-up problems |
+| 1 | `python prep_data.py` | CPU | seconds | Copies Vidhya's train/eval and makes 1,000 fresh warm-up problems (200 per tier) |
 | 2 | `python make_warmup.py` | GPU | ~5 min | Greedy answers from the base model; a random half per tier relabeled `ABSTAIN` |
 | 3 | `python sft_warmup.py --out checkpoints/warmup` | GPU | ~5 min | Warm-up fine-tune so the model abstains about half the time |
 | 4 | `bash eval_checkpoints.sh checkpoints/warmup` | GPU | ~5 min | **Check before going on:** abstain rate should be about 0.4–0.6 on every tier |
-| 5 | `python train_grpo.py --scale group --out runs_out/group` | GPU | ~1–1.5 h | One epoch, 225 steps of 16 prompts × 8 samples |
+| 5 | `python train_grpo.py --scale group --out runs_out/group` | GPU | ~1–1.5 h | One epoch, 200 steps of 16 prompts × 8 samples |
 | 6 | same with `--scale batch` and `--scale none` | GPU | ~1–1.5 h each | Can run in parallel on separate GPUs |
 | 7 | `bash eval_checkpoints.sh runs_out/group runs_out/batch runs_out/none` | GPU | ~30 min | Scores every saved checkpoint (every 50 steps) on 40 eval problems per tier |
 | 8 | `python collect_results.py checkpoints/warmup runs_out/*` | CPU | seconds | `results/eval_by_step.csv` and `results/train_by_step.csv` for the report |
