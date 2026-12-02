@@ -1,6 +1,6 @@
 # Step 2: Qwen3-0.6B with TRL GRPOTrainer
 
-Status: not started.
+Status: 2a done (Vidhya, in `step2_for_team.zip` until her PR lands). 2b scripts in [`runs/`](runs/README.md).
 
 **2a (Vidhya):** arithmetic prompts at several difficulty levels, an `ABSTAIN` option, and a checker that scores +1 correct, −5 wrong, 0 abstain, with tests.
 
