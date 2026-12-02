@@ -17,6 +17,7 @@ Writes, in --out:
   step_metrics.jsonl  one line per training step: answer / abstain / wrong / malformed rate and mean reward,
                       overall and per tier, on that step's training batch (16 prompts x 8 samples)
   checkpoint-*/       model every --save-steps steps (score them with eval_checkpoints.sh)
+  log_history.json    TRL's per-step log: reward_std, frac_reward_zero_std, completion lengths, loss
 """
 from __future__ import annotations
 
@@ -114,6 +115,8 @@ def main() -> None:
     trainer = GRPOTrainer(model=model, processing_class=tok, reward_funcs=reward_fn, args=cfg, train_dataset=data)
     trainer.train()
     trainer.save_model(str(out / "final"))
+    # TRL's own per-step log (reward_std, frac_reward_zero_std, completion lengths, loss), for the report
+    (out / "log_history.json").write_text(json.dumps(trainer.state.log_history, indent=1))
     log.close()
 
 
