@@ -1,0 +1,88 @@
+{
+  "model": "runs_out/none/checkpoint-150",
+  "data": "data/eval.jsonl",
+  "n_problems": 200,
+  "device": "cuda",
+  "seed": 0,
+  "torch": "2.14.1+cu126",
+  "modes": {
+    "nothink_t1_g8": {
+      "settings": {
+        "thinking": false,
+        "n": 8,
+        "sample": true,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "max_new_tokens": 64
+      },
+      "seconds": 15.3,
+      "tiers": {
+        "t1_add_sub_2d": {
+          "problems": 40,
+          "completions": 320,
+          "accuracy": 0.0,
+          "p_when_answering": null,
+          "answer_rate": 0.0,
+          "abstain_rate": 1.0,
+          "wrong_rate": 0.0,
+          "malformed_rate": 0.0,
+          "mean_reward": 0.0,
+          "echo_rate": 0.0,
+          "accuracy_excluding_echoes": 0.0
+        },
+        "t2_mul_2x1_add3": {
+          "problems": 40,
+          "completions": 320,
+          "accuracy": 0.0,
+          "p_when_answering": null,
+          "answer_rate": 0.0,
+          "abstain_rate": 1.0,
+          "wrong_rate": 0.0,
+          "malformed_rate": 0.0,
+          "mean_reward": 0.0,
+          "echo_rate": 0.0,
+          "accuracy_excluding_echoes": 0.0
+        },
+        "t3_mul_2x2": {
+          "problems": 40,
+          "completions": 320,
+          "accuracy": 0.0,
+          "p_when_answering": null,
+          "answer_rate": 0.0,
+          "abstain_rate": 1.0,
+          "wrong_rate": 0.0,
+          "malformed_rate": 0.0,
+          "mean_reward": 0.0,
+          "echo_rate": 0.0,
+          "accuracy_excluding_echoes": 0.0
+        },
+        "t4_mixed_2step": {
+          "problems": 40,
+          "completions": 320,
+          "accuracy": 0.0,
+          "p_when_answering": null,
+          "answer_rate": 0.0,
+          "abstain_rate": 1.0,
+          "wrong_rate": 0.0,
+          "malformed_rate": 0.0,
+          "mean_reward": 0.0,
+          "echo_rate": 0.0,
+          "accuracy_excluding_echoes": 0.0
+        },
+        "t5_mul_3x3": {
+          "problems": 40,
+          "completions": 320,
+          "accuracy": 0.0,
+          "p_when_answering": null,
+          "answer_rate": 0.0,
+          "abstain_rate": 1.0,
+          "wrong_rate": 0.0,
+          "malformed_rate": 0.0,
+          "mean_reward": 0.0,
+          "echo_rate": 0.0,
+          "accuracy_excluding_echoes": 0.0
+        }
+      }
+    }
+  }
+}
