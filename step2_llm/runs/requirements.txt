@@ -1,0 +1,6 @@
+# Step 2b runs. Checked against these versions; newer TRL may rename GRPOConfig options.
+trl==1.19.0
+transformers>=5.0
+datasets
+accelerate
+torch
