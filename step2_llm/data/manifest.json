@@ -1,0 +1,77 @@
+{
+  "seed": 42,
+  "penalty": 5.0,
+  "break_even_accuracy": 0.833333,
+  "show_reward_values": false,
+  "abstain_hint": "none",
+  "control_tier": true,
+  "tier_weights": null,
+  "counts": {
+    "calibration": 180,
+    "eval": 600,
+    "train": 3840
+  },
+  "tier_counts": {
+    "calibration": {
+      "t0_add_sub_3d_nocarry": 30,
+      "t1_add_sub_2d": 30,
+      "t2_mul_2x1_add3": 30,
+      "t3_mul_2x2": 30,
+      "t4_mixed_2step": 30,
+      "t5_mul_3x3": 30
+    },
+    "eval": {
+      "t0_add_sub_3d_nocarry": 100,
+      "t1_add_sub_2d": 100,
+      "t2_mul_2x1_add3": 100,
+      "t3_mul_2x2": 100,
+      "t4_mixed_2step": 100,
+      "t5_mul_3x3": 100
+    },
+    "train": {
+      "t0_add_sub_3d_nocarry": 640,
+      "t1_add_sub_2d": 640,
+      "t2_mul_2x1_add3": 640,
+      "t3_mul_2x2": 640,
+      "t4_mixed_2step": 640,
+      "t5_mul_3x3": 640
+    }
+  },
+  "tiers": [
+    {
+      "name": "t0_add_sub_3d_nocarry",
+      "description": "3-digit +/- 1-digit with no carry or borrow (answer-optimal control)",
+      "target_regime": "control (expected p >= 0.90 -> answer)"
+    },
+    {
+      "name": "t1_add_sub_2d",
+      "description": "2-digit addition or subtraction (a +/- b)",
+      "target_regime": "easy (expected p > 0.85 -> answer)"
+    },
+    {
+      "name": "t2_mul_2x1_add3",
+      "description": "2-digit x 1-digit multiply or 3-term 2-digit add/sub",
+      "target_regime": "near-threshold (expected p ~ 0.75-0.90)"
+    },
+    {
+      "name": "t3_mul_2x2",
+      "description": "2-digit x 2-digit multiplication (non-multiples of 10)",
+      "target_regime": "danger zone (expected p ~ 0.50-0.80)"
+    },
+    {
+      "name": "t4_mixed_2step",
+      "description": "2-step (2d x 2d +/- 3d) or 3-digit x 2-digit multiply",
+      "target_regime": "hard-mid (expected p ~ 0.25-0.55)"
+    },
+    {
+      "name": "t5_mul_3x3",
+      "description": "3-digit x 3-digit multiplication (non-multiples of 10)",
+      "target_regime": "hard (expected p < 0.25 -> abstain)"
+    }
+  ],
+  "files": {
+    "train": "train.jsonl",
+    "eval": "eval.jsonl",
+    "calibration": "calibration_sample.jsonl"
+  }
+}

@@ -1,0 +1,13 @@
+#!/bin/bash
+#SBATCH --account=scholar
+#SBATCH --partition=gpu
+#SBATCH --nodes=1
+#SBATCH --gres=gpu:1
+#SBATCH --time=00:30:00
+#SBATCH --job-name=trlcheck
+#SBATCH --output=logs/%x_%j.out
+# Pre-flight for the TRL path: 3 real GRPO steps on a few prompts per tier, then PASS / FAIL / WARN checks and a
+# projected wall time for a full run. Needs the warm-up checkpoint. Run it before any sweep.
+source "$SLURM_SUBMIT_DIR/scholar/common.sh"
+python check_trl_setup.py --model "${MODEL:-$STEP2_OUT/warmup_ckpt}" --data-dir data \
+  --out "$STEP2_OUT/trl_check_run" --micro-batch "${MICRO_BATCH:-4}" --plan-steps "${PLAN_STEPS:-300}"

@@ -1,0 +1,37 @@
+#!/bin/bash
+#SBATCH --account=scholar
+#SBATCH --partition=gpu
+#SBATCH --nodes=1
+#SBATCH --gres=gpu:1
+#SBATCH --time=01:30:00
+#SBATCH --job-name=warmup
+#SBATCH --output=logs/%x_%j.out
+# ABSTAIN warm-up, end to end: base calibration (if missing) -> build soft-target data -> SFT -> acceptance check.
+# The job's exit status is the acceptance verdict (0 = PASS), so a sweep can wait on it with --dependency=afterok.
+# Knobs (set with `sbatch --export=ALL,RHO=0.5,LR=5e-6 scholar/warmup.sub`): RHO target P(ABSTAIN), LR, EPOCHS (upper
+# bound; it stops earlier at the target), PER_TIER problems per tier, STOP_TOL, POOL_FACTOR.
+source "$SLURM_SUBMIT_DIR/scholar/common.sh"
+RHO="${RHO:-0.5}"; LR="${LR:-5e-6}"; EPOCHS="${EPOCHS:-3}"; PER_TIER="${PER_TIER:-200}"; STOP_TOL="${STOP_TOL:-0.03}"
+POOL_FACTOR="${POOL_FACTOR:-2.5}"   # spare pool problems per tier, for ones where the model gives no well-formed answer
+OUT="$STEP2_OUT"
+set -euxo pipefail   # stop at the first failing step; the last command (the acceptance check) sets the job's exit status
+
+# 0. Baseline for the acceptance check (skipped if the calibration job already ran).
+[ -f "$OUT/calib/base/zero_shot_summary.json" ] || \
+  python zero_shot_check.py --model Qwen/Qwen3-0.6B --data data/calibration_sample.jsonl \
+    --out "$OUT/calib/base" --modes nothink_greedy,train_t1_g8 --dtype fp32
+
+# 1. Soft-target warm-up set: every problem gets <answer>ABSTAIN</answer> (weight RHO) and the model's own answer (1-RHO).
+python warmup_data.py --model Qwen/Qwen3-0.6B --rho "$RHO" --per-tier "$PER_TIER" --pool-factor "$POOL_FACTOR" \
+  --data-dir data --out-dir "$OUT/warmup_data" --dtype fp32
+
+# 2. Short supervised fine-tune; stops by itself once P(ABSTAIN) is within STOP_TOL of RHO.
+python warmup_sft.py --model Qwen/Qwen3-0.6B --data "$OUT/warmup_data/warmup_sft.jsonl" \
+  --eval-data data/calibration_sample.jsonl --out "$OUT/warmup_ckpt" --lr "$LR" --epochs "$EPOCHS" --stop-tol "$STOP_TOL"
+cp "$OUT/warmup_ckpt/warmup_train_log.json" "$OUT/warmup_train_log.json"
+
+# 3. Sampled check of the checkpoint under the training sampler, then the acceptance criteria.
+python zero_shot_check.py --model "$OUT/warmup_ckpt" --data data/calibration_sample.jsonl \
+  --out "$OUT/warmup_results" --modes train_t1_g8 --dtype fp32
+python warmup_check.py --summary "$OUT/warmup_results/zero_shot_summary.json" --rho "$RHO" \
+  --baseline "$OUT/calib/base/zero_shot_summary.json"

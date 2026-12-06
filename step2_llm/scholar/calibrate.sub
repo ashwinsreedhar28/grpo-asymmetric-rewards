@@ -1,0 +1,15 @@
+#!/bin/bash
+#SBATCH --account=scholar
+#SBATCH --partition=gpu
+#SBATCH --nodes=1
+#SBATCH --gres=gpu:1
+#SBATCH --time=00:30:00
+#SBATCH --job-name=calib
+#SBATCH --output=logs/%x_%j.out
+# Zero-shot calibration of the base model on data/calibration_sample.jsonl (tiers T0-T5, 30 problems each):
+#   greedy        1 completion per problem
+#   train_t1_g8   8 completions per problem, T=1.0, top_p=1.0, top_k=0, 64 tokens: exactly what TRL samples with
+# fp32 matches the float32 policy TRL trains on a V100. Expect about 3 minutes.
+source "$SLURM_SUBMIT_DIR/scholar/common.sh"
+python zero_shot_check.py --model Qwen/Qwen3-0.6B --data data/calibration_sample.jsonl \
+  --out "$STEP2_OUT/calib/base" --modes nothink_greedy,train_t1_g8 --dtype fp32

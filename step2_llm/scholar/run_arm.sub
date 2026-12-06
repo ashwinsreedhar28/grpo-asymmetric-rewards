@@ -1,0 +1,21 @@
+#!/bin/bash
+#SBATCH --account=scholar
+#SBATCH --partition=gpu
+#SBATCH --nodes=1
+#SBATCH --gres=gpu:1
+#SBATCH --time=03:30:00
+#SBATCH --job-name=grpo
+#SBATCH --output=logs/%x_%j.out
+# One GRPO run (one advantage rule, one seed) plus its held-out evaluation. Parameters come from the environment:
+#   ARM (required: group | batch | none | fixed | rloo)   SEED (0)   STEPS (300)   LR (5e-6)
+#   RUNS_ROOT ($STEP2_OUT/runs)   MODEL ($STEP2_OUT/warmup_ckpt)   MICRO_BATCH (4)   BUDGET_MIN (190)   EXTRA_ARGS ("")
+# e.g.  sbatch --job-name=group_s0 --export=ALL,ARM=group,SEED=0 scholar/run_arm.sub
+# BUDGET_MIN stops training early (the run is still evaluated and logged) so it ends inside the job's --time.
+source "$SLURM_SUBMIT_DIR/scholar/common.sh"
+: "${ARM:?set ARM to group, batch, none, fixed or rloo (sbatch --export=ALL,ARM=group,SEED=0 ...)}"
+SEED="${SEED:-0}"; STEPS="${STEPS:-300}"; LR="${LR:-5e-6}"
+ROOT="${RUNS_ROOT:-$STEP2_OUT/runs}"
+python train_grpo.py --arm "$ARM" --seed "$SEED" --model "${MODEL:-$STEP2_OUT/warmup_ckpt}" \
+  --train-data data/train.jsonl --eval-data data/eval.jsonl \
+  --steps "$STEPS" --lr "$LR" --micro-batch "${MICRO_BATCH:-4}" --time-budget-min "${BUDGET_MIN:-190}" \
+  --out "$ROOT/${ARM}_s${SEED}" ${EXTRA_ARGS:-}
