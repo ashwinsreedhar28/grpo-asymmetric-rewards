@@ -64,3 +64,10 @@ Unchanged: penalty 5, all other tiers and the prompt, `train_grpo.py`, the eval,
   At 9 GB per run the main run should finish with about 9 GB free, below the 12 GB the queued follow-ups check for,
   so they would stop cleanly. Nothing deleted; options left to the author (e.g. drop the intermediate checkpoints'
   weights, whose evals are already saved).
+- **Dec 7, follow-up runs changed (author's request)**: the T0 + T1 run was close to a wash under `none` (+2 % vs
+  -2 % pull at the start), so either outcome would be hard to read. Replaced by two 100-step `none` runs, seed 42:
+  **T0 only** (400 prompts; control: Step 1 says a tier above break-even keeps answering when alone) and **T0 + T5**
+  (400 + 400, equal shares, so the only difference is adding the all-penalty tier). If T0-only answers and T0 + T5
+  collapses, the hard tier drags T0 into abstaining. Penalty 2 (200 steps) stays queued after them. To fit the disk,
+  these runs save a checkpoint only at their last step (`--save-steps 100`); `step_metrics.jsonl` still logs every
+  step. Each run checks free space first and is skipped (not failed) if short.
