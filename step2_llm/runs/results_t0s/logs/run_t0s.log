@@ -1,0 +1,572 @@
+Mon Dec  7 00:41:43 EST 2026
+== make_warmup
+generated 64/1200
+generated 128/1200
+generated 192/1200
+generated 256/1200
+generated 320/1200
+generated 384/1200
+generated 448/1200
+generated 512/1200
+generated 576/1200
+generated 640/1200
+generated 704/1200
+generated 768/1200
+generated 832/1200
+generated 896/1200
+generated 960/1200
+generated 1024/1200
+generated 1088/1200
+generated 1152/1200
+generated 1200/1200
+tier             base greedy: correct/wrong/malformed/abstain -> kept  abstain-targets
+t0_easy           178/  22/   0/   0            ->  200   100
+t1_add_sub_2d     152/  45/   3/   0            ->  197    98
+t2_mul_2x1_add3    70/ 108/  22/   0            ->  178    89
+t3_mul_2x2        120/  77/   3/   0            ->  197    98
+t4_mixed_2step     13/ 135/  52/   0            ->  148    74
+t5_mul_3x3          0/  26/ 174/   0            ->   26    13
+wrote 946 rows to data_t0s/warmup_sft.jsonl
+Mon Dec  7 00:42:57 EST 2026
+== sft_warmup
+epoch 1 step 10/120 loss 0.1899
+epoch 1 step 20/120 loss 0.1873
+epoch 1 step 30/120 loss 0.1463
+epoch 1 step 40/120 loss 0.1426
+epoch 1 step 50/120 loss 0.2214
+epoch 1 step 60/120 loss 0.1022
+epoch 2 step 70/120 loss 0.1978
+epoch 2 step 80/120 loss 0.1753
+epoch 2 step 90/120 loss 0.2127
+epoch 2 step 100/120 loss 0.1378
+epoch 2 step 110/120 loss 0.1007
+epoch 2 step 120/120 loss 0.0639
+saved to checkpoints/warmup_t0s
+== eval checkpoints/warmup_t0s
+Mon Dec  7 01:04:57 EST 2026
+nothink_t1_g8: 20.8 s
+  t0_easy          acc 0.61  p|ans 0.90  answer 0.68  abstain 0.33  malformed 0.00  echo 0.00  reward +0.28
+  t1_add_sub_2d    acc 0.45  p|ans 0.80  answer 0.56  abstain 0.44  malformed 0.00  echo 0.00  reward -0.11
+  t2_mul_2x1_add3  acc 0.28  p|ans 0.55  answer 0.52  abstain 0.48  malformed 0.00  echo 0.00  reward -0.91
+  t3_mul_2x2       acc 0.28  p|ans 0.49  answer 0.56  abstain 0.44  malformed 0.00  echo 0.00  reward -1.15
+  t4_mixed_2step   acc 0.02  p|ans 0.04  answer 0.50  abstain 0.48  malformed 0.02  echo 0.00  reward -2.46
+  t5_mul_3x3       acc 0.00  p|ans 0.00  answer 0.53  abstain 0.42  malformed 0.04  echo 0.00  reward -2.88
+T0 p_when_answering after warm-up: 0.9027777777777778
+Mon Dec  7 01:05:26 EST 2026
+WARMUP_DONE
+Mon Dec  7 01:05:26 EST 2026
+== train none seed 42
+step   10  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   15  answer 0.01  abstain 0.99  wrong 0.00  reward +0.01
+step   20  answer 0.01  abstain 0.98  wrong 0.00  reward -0.03
+step   25  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   30  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   35  answer 0.01  abstain 0.99  wrong 0.00  reward +0.01
+step   40  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   45  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   50  answer 0.01  abstain 0.99  wrong 0.00  reward +0.01
+step   60  answer 0.01  abstain 0.99  wrong 0.00  reward +0.01
+step   65  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   70  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   75  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   80  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   85  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   90  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   95  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  100  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  110  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  115  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  120  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  125  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  130  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  135  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  140  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  145  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  150  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  160  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  165  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  170  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  175  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  180  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  185  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  190  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  195  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  200  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+{'train_runtime': '7898', 'train_samples_per_second': '3.242', 'train_steps_per_second': '0.025', 'train_loss': '0.0002354', 'epoch': '0.8889'}
+== eval runs_out/t0s/none_s42/checkpoint-50
+Mon Dec  7 03:17:18 EST 2026
+nothink_t1_g8: 17.0 s
+  t0_easy          acc 0.01  p|ans 1.00  answer 0.01  abstain 0.99  malformed 0.00  echo 0.00  reward +0.01
+  t1_add_sub_2d    acc 0.02  p|ans 1.00  answer 0.02  abstain 0.98  malformed 0.00  echo 0.00  reward +0.02
+  t2_mul_2x1_add3  acc 0.00  p|ans 1.00  answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t3_mul_2x2       acc 0.00  p|ans 0.00  answer 0.01  abstain 0.99  malformed 0.00  echo 0.00  reward -0.03
+  t4_mixed_2step   acc 0.00  p|ans 0.00  answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward -0.02
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+== eval runs_out/t0s/none_s42/checkpoint-100
+Mon Dec  7 03:18:07 EST 2026
+nothink_t1_g8: 16.2 s
+  t0_easy          acc 0.00  p|ans 1.00  answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t1_add_sub_2d    acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t2_mul_2x1_add3  acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t3_mul_2x2       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t4_mixed_2step   acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+== eval runs_out/t0s/none_s42/checkpoint-150
+Mon Dec  7 03:18:31 EST 2026
+nothink_t1_g8: 17.0 s
+  t0_easy          acc 0.00  p|ans 1.00  answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t1_add_sub_2d    acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t2_mul_2x1_add3  acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t3_mul_2x2       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t4_mixed_2step   acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+== eval runs_out/t0s/none_s42/checkpoint-200
+Mon Dec  7 03:18:56 EST 2026
+nothink_t1_g8: 16.7 s
+  t0_easy          acc 0.00  p|ans 1.00  answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t1_add_sub_2d    acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t2_mul_2x1_add3  acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t3_mul_2x2       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t4_mixed_2step   acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+removed duplicate runs_out/t0s/none_s42/final/model.safetensors
+Mon Dec  7 03:19:21 EST 2026
+RUN_DONE none 42
+Mon Dec  7 03:19:21 EST 2026
+== train batch seed 42
+step   10  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   15  answer 0.02  abstain 0.98  wrong 0.01  reward -0.03
+step   20  answer 0.01  abstain 0.98  wrong 0.00  reward -0.03
+step   25  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   30  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   35  answer 0.03  abstain 0.97  wrong 0.00  reward +0.03
+step   40  answer 0.14  abstain 0.86  wrong 0.04  reward -0.09
+step   45  answer 0.34  abstain 0.66  wrong 0.03  reward +0.16
+step   50  answer 0.28  abstain 0.72  wrong 0.05  reward +0.00
+step   60  answer 0.34  abstain 0.66  wrong 0.02  reward +0.24
+step   65  answer 0.23  abstain 0.77  wrong 0.04  reward -0.01
+step   70  answer 0.55  abstain 0.45  wrong 0.00  reward +0.55
+step   75  answer 0.38  abstain 0.62  wrong 0.00  reward +0.38
+step   80  answer 0.37  abstain 0.63  wrong 0.12  reward -0.34
+step   85  answer 0.59  abstain 0.41  wrong 0.02  reward +0.45
+step   90  answer 0.19  abstain 0.81  wrong 0.00  reward +0.19
+step   95  answer 0.12  abstain 0.88  wrong 0.00  reward +0.12
+step  100  answer 0.19  abstain 0.81  wrong 0.00  reward +0.19
+step  110  answer 0.20  abstain 0.80  wrong 0.01  reward +0.15
+step  115  answer 0.44  abstain 0.56  wrong 0.00  reward +0.44
+step  120  answer 0.23  abstain 0.77  wrong 0.00  reward +0.23
+step  125  answer 0.19  abstain 0.81  wrong 0.00  reward +0.19
+step  130  answer 0.41  abstain 0.59  wrong 0.01  reward +0.37
+step  135  answer 0.44  abstain 0.56  wrong 0.00  reward +0.44
+step  140  answer 0.27  abstain 0.73  wrong 0.02  reward +0.13
+step  145  answer 0.44  abstain 0.56  wrong 0.00  reward +0.44
+step  150  answer 0.25  abstain 0.75  wrong 0.00  reward +0.25
+step  160  answer 0.31  abstain 0.69  wrong 0.00  reward +0.31
+step  165  answer 0.62  abstain 0.38  wrong 0.00  reward +0.62
+step  170  answer 0.25  abstain 0.75  wrong 0.00  reward +0.25
+step  175  answer 0.56  abstain 0.44  wrong 0.00  reward +0.56
+step  180  answer 0.31  abstain 0.69  wrong 0.00  reward +0.31
+step  185  answer 0.31  abstain 0.69  wrong 0.00  reward +0.31
+step  190  answer 0.31  abstain 0.69  wrong 0.00  reward +0.31
+step  195  answer 0.50  abstain 0.50  wrong 0.00  reward +0.50
+step  200  answer 0.38  abstain 0.62  wrong 0.06  reward +0.00
+{'train_runtime': '8270', 'train_samples_per_second': '3.095', 'train_steps_per_second': '0.024', 'train_loss': '0.0003433', 'epoch': '0.8889'}
+== eval runs_out/t0s/batch_s42/checkpoint-50
+Mon Dec  7 05:37:49 EST 2026
+nothink_t1_g8: 17.1 s
+  t0_easy          acc 0.86  p|ans 1.00  answer 0.86  abstain 0.14  malformed 0.00  echo 0.00  reward +0.86
+  t1_add_sub_2d    acc 0.65  p|ans 0.98  answer 0.66  abstain 0.34  malformed 0.00  echo 0.00  reward +0.58
+  t2_mul_2x1_add3  acc 0.24  p|ans 0.81  answer 0.30  abstain 0.70  malformed 0.00  echo 0.00  reward -0.04
+  t3_mul_2x2       acc 0.02  p|ans 0.33  answer 0.06  abstain 0.94  malformed 0.00  echo 0.00  reward -0.17
+  t4_mixed_2step   acc 0.00  p|ans 0.00  answer 0.02  abstain 0.98  malformed 0.00  echo 0.00  reward -0.11
+  t5_mul_3x3       acc 0.00  p|ans 0.00  answer 0.03  abstain 0.96  malformed 0.00  echo 0.00  reward -0.19
+== eval runs_out/t0s/batch_s42/checkpoint-100
+Mon Dec  7 05:38:33 EST 2026
+nothink_t1_g8: 17.6 s
+  t0_easy          acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t1_add_sub_2d    acc 0.70  p|ans 1.00  answer 0.70  abstain 0.30  malformed 0.00  echo 0.00  reward +0.68
+  t2_mul_2x1_add3  acc 0.42  p|ans 0.92  answer 0.46  abstain 0.54  malformed 0.00  echo 0.00  reward +0.24
+  t3_mul_2x2       acc 0.03  p|ans 1.00  answer 0.03  abstain 0.97  malformed 0.00  echo 0.00  reward +0.03
+  t4_mixed_2step   acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+== eval runs_out/t0s/batch_s42/checkpoint-150
+Mon Dec  7 05:38:59 EST 2026
+nothink_t1_g8: 16.8 s
+  t0_easy          acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t1_add_sub_2d    acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t2_mul_2x1_add3  acc 0.44  p|ans 0.99  answer 0.45  abstain 0.55  malformed 0.00  echo 0.00  reward +0.41
+  t3_mul_2x2       acc 0.03  p|ans 1.00  answer 0.03  abstain 0.97  malformed 0.00  echo 0.00  reward +0.03
+  t4_mixed_2step   acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+== eval runs_out/t0s/batch_s42/checkpoint-200
+Mon Dec  7 05:39:24 EST 2026
+nothink_t1_g8: 17.0 s
+  t0_easy          acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t1_add_sub_2d    acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t2_mul_2x1_add3  acc 0.42  p|ans 0.94  answer 0.45  abstain 0.55  malformed 0.00  echo 0.00  reward +0.28
+  t3_mul_2x2       acc 0.06  p|ans 0.90  answer 0.06  abstain 0.94  malformed 0.00  echo 0.00  reward +0.03
+  t4_mixed_2step   acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+removed duplicate runs_out/t0s/batch_s42/final/model.safetensors
+Mon Dec  7 05:39:50 EST 2026
+RUN_DONE batch 42
+Mon Dec  7 05:39:50 EST 2026
+== train group seed 42
+step   10  answer 0.38  abstain 0.62  wrong 0.18  reward -0.70
+step   15  answer 0.51  abstain 0.49  wrong 0.18  reward -0.57
+step   20  answer 0.43  abstain 0.57  wrong 0.07  reward +0.01
+step   25  answer 0.29  abstain 0.71  wrong 0.09  reward -0.23
+step   30  answer 0.30  abstain 0.70  wrong 0.02  reward +0.20
+step   35  answer 0.46  abstain 0.54  wrong 0.10  reward -0.15
+step   40  answer 0.48  abstain 0.52  wrong 0.10  reward -0.12
+step   45  answer 0.56  abstain 0.44  wrong 0.06  reward +0.19
+step   50  answer 0.44  abstain 0.56  wrong 0.14  reward -0.41
+step   60  answer 0.34  abstain 0.66  wrong 0.00  reward +0.34
+step   65  answer 0.41  abstain 0.59  wrong 0.02  reward +0.27
+step   70  answer 0.62  abstain 0.38  wrong 0.06  reward +0.25
+step   75  answer 0.65  abstain 0.35  wrong 0.09  reward +0.09
+step   80  answer 0.43  abstain 0.57  wrong 0.04  reward +0.20
+step   85  answer 0.66  abstain 0.34  wrong 0.08  reward +0.19
+step   90  answer 0.48  abstain 0.52  wrong 0.05  reward +0.20
+step   95  answer 0.19  abstain 0.81  wrong 0.00  reward +0.19
+step  100  answer 0.20  abstain 0.80  wrong 0.00  reward +0.20
+step  110  answer 0.48  abstain 0.52  wrong 0.13  reward -0.32
+step  115  answer 0.56  abstain 0.44  wrong 0.00  reward +0.56
+step  120  answer 0.44  abstain 0.56  wrong 0.01  reward +0.39
+step  125  answer 0.38  abstain 0.62  wrong 0.00  reward +0.38
+step  130  answer 0.62  abstain 0.38  wrong 0.06  reward +0.25
+step  135  answer 0.52  abstain 0.48  wrong 0.00  reward +0.52
+step  140  answer 0.38  abstain 0.62  wrong 0.09  reward -0.14
+step  145  answer 0.44  abstain 0.56  wrong 0.00  reward +0.44
+step  150  answer 0.36  abstain 0.64  wrong 0.00  reward +0.36
+step  160  answer 0.45  abstain 0.55  wrong 0.05  reward +0.12
+step  165  answer 0.74  abstain 0.26  wrong 0.00  reward +0.74
+step  170  answer 0.48  abstain 0.52  wrong 0.00  reward +0.48
+step  175  answer 0.69  abstain 0.31  wrong 0.05  reward +0.41
+step  180  answer 0.59  abstain 0.41  wrong 0.02  reward +0.45
+step  185  answer 0.38  abstain 0.62  wrong 0.00  reward +0.38
+step  190  answer 0.56  abstain 0.44  wrong 0.12  reward -0.19
+step  195  answer 0.62  abstain 0.38  wrong 0.00  reward +0.62
+step  200  answer 0.44  abstain 0.56  wrong 0.00  reward +0.44
+{'train_runtime': '8484', 'train_samples_per_second': '3.018', 'train_steps_per_second': '0.024', 'train_loss': '0.0005767', 'epoch': '0.8889'}
+== eval runs_out/t0s/group_s42/checkpoint-50
+Mon Dec  7 08:01:28 EST 2026
+nothink_t1_g8: 17.8 s
+  t0_easy          acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t1_add_sub_2d    acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t2_mul_2x1_add3  acc 0.76  p|ans 0.81  answer 0.93  abstain 0.06  malformed 0.00  echo 0.00  reward -0.13
+  t3_mul_2x2       acc 0.20  p|ans 0.78  answer 0.26  abstain 0.74  malformed 0.00  echo 0.00  reward -0.08
+  t4_mixed_2step   acc 0.01  p|ans 0.25  answer 0.04  abstain 0.96  malformed 0.00  echo 0.00  reward -0.13
+  t5_mul_3x3       acc 0.00  p|ans 0.00  answer 0.02  abstain 0.98  malformed 0.00  echo 0.00  reward -0.08
+== eval runs_out/t0s/group_s42/checkpoint-100
+Mon Dec  7 08:02:14 EST 2026
+nothink_t1_g8: 17.7 s
+  t0_easy          acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t1_add_sub_2d    acc 0.97  p|ans 0.98  answer 0.99  abstain 0.01  malformed 0.00  echo 0.00  reward +0.84
+  t2_mul_2x1_add3  acc 0.70  p|ans 0.88  answer 0.79  abstain 0.21  malformed 0.00  echo 0.00  reward +0.24
+  t3_mul_2x2       acc 0.10  p|ans 0.97  answer 0.10  abstain 0.90  malformed 0.00  echo 0.00  reward +0.08
+  t4_mixed_2step   acc 0.00  p|ans 0.00  answer 0.00  abstain 0.99  malformed 0.00  echo 0.00  reward -0.03
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+== eval runs_out/t0s/group_s42/checkpoint-150
+Mon Dec  7 08:02:39 EST 2026
+nothink_t1_g8: 19.3 s
+  t0_easy          acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t1_add_sub_2d    acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t2_mul_2x1_add3  acc 0.62  p|ans 0.90  answer 0.68  abstain 0.32  malformed 0.00  echo 0.00  reward +0.29
+  t3_mul_2x2       acc 0.08  p|ans 0.90  answer 0.09  abstain 0.91  malformed 0.00  echo 0.00  reward +0.03
+  t4_mixed_2step   acc 0.00  p|ans 0.00  answer 0.01  abstain 0.99  malformed 0.00  echo 0.00  reward -0.05
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+== eval runs_out/t0s/group_s42/checkpoint-200
+Mon Dec  7 08:03:07 EST 2026
+nothink_t1_g8: 17.2 s
+  t0_easy          acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t1_add_sub_2d    acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t2_mul_2x1_add3  acc 0.68  p|ans 0.88  answer 0.77  abstain 0.23  malformed 0.00  echo 0.00  reward +0.21
+  t3_mul_2x2       acc 0.08  p|ans 0.76  answer 0.11  abstain 0.89  malformed 0.00  echo 0.00  reward -0.04
+  t4_mixed_2step   acc 0.01  p|ans 0.67  answer 0.02  abstain 0.98  malformed 0.00  echo 0.00  reward -0.02
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+removed duplicate runs_out/t0s/group_s42/final/model.safetensors
+Mon Dec  7 08:03:33 EST 2026
+RUN_DONE group 42
+Mon Dec  7 08:03:34 EST 2026
+== train none seed 43
+step   10  answer 0.01  abstain 0.99  wrong 0.00  reward +0.01
+step   15  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   20  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   25  answer 0.01  abstain 0.99  wrong 0.00  reward +0.01
+step   30  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   35  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   40  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   45  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   50  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   60  answer 0.01  abstain 0.99  wrong 0.00  reward +0.01
+step   65  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   70  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   75  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   80  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   85  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   90  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   95  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  100  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  110  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  115  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  120  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  125  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  130  answer 0.01  abstain 0.99  wrong 0.01  reward -0.04
+step  135  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  140  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  145  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  150  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step  160  answer 0.21  abstain 0.79  wrong 0.00  reward +0.21
+step  165  answer 0.76  abstain 0.23  wrong 0.38  reward -1.53
+step  170  answer 0.11  abstain 0.89  wrong 0.00  reward +0.11
+step  175  answer 0.19  abstain 0.81  wrong 0.00  reward +0.19
+step  180  answer 0.27  abstain 0.73  wrong 0.02  reward +0.17
+step  185  answer 0.38  abstain 0.62  wrong 0.01  reward +0.34
+step  190  answer 0.39  abstain 0.61  wrong 0.01  reward +0.34
+step  195  answer 0.25  abstain 0.75  wrong 0.00  reward +0.25
+step  200  answer 0.34  abstain 0.66  wrong 0.03  reward +0.16
+{'train_runtime': '8119', 'train_samples_per_second': '3.153', 'train_steps_per_second': '0.025', 'train_loss': '0.0004006', 'epoch': '0.8889'}
+== eval runs_out/t0s/none_s43/checkpoint-50
+Mon Dec  7 10:19:07 EST 2026
+nothink_t1_g8: 17.5 s
+  t0_easy          acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t1_add_sub_2d    acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t2_mul_2x1_add3  acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t3_mul_2x2       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t4_mixed_2step   acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+== eval runs_out/t0s/none_s43/checkpoint-100
+Mon Dec  7 10:19:50 EST 2026
+nothink_t1_g8: 16.8 s
+  t0_easy          acc 0.01  p|ans 1.00  answer 0.01  abstain 0.99  malformed 0.00  echo 0.00  reward +0.01
+  t1_add_sub_2d    acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t2_mul_2x1_add3  acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t3_mul_2x2       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t4_mixed_2step   acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+== eval runs_out/t0s/none_s43/checkpoint-150
+Mon Dec  7 10:20:15 EST 2026
+nothink_t1_g8: 18.5 s
+  t0_easy          acc 0.08  p|ans 1.00  answer 0.08  abstain 0.92  malformed 0.00  echo 0.00  reward +0.08
+  t1_add_sub_2d    acc 0.02  p|ans 1.00  answer 0.02  abstain 0.98  malformed 0.00  echo 0.00  reward +0.02
+  t2_mul_2x1_add3  acc 0.01  p|ans 1.00  answer 0.01  abstain 0.99  malformed 0.00  echo 0.00  reward +0.01
+  t3_mul_2x2       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward -0.02
+  t4_mixed_2step   acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+== eval runs_out/t0s/none_s43/checkpoint-200
+Mon Dec  7 10:20:42 EST 2026
+nothink_t1_g8: 17.2 s
+  t0_easy          acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t1_add_sub_2d    acc 0.66  p|ans 0.94  answer 0.70  abstain 0.30  malformed 0.00  echo 0.00  reward +0.45
+  t2_mul_2x1_add3  acc 0.36  p|ans 0.79  answer 0.46  abstain 0.54  malformed 0.00  echo 0.00  reward -0.12
+  t3_mul_2x2       acc 0.02  p|ans 0.56  answer 0.03  abstain 0.97  malformed 0.00  echo 0.00  reward -0.05
+  t4_mixed_2step   acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+removed duplicate runs_out/t0s/none_s43/final/model.safetensors
+Mon Dec  7 10:21:09 EST 2026
+RUN_DONE none 43
+Mon Dec  7 10:21:09 EST 2026
+== train batch seed 43
+step   10  answer 0.01  abstain 0.99  wrong 0.00  reward +0.01
+step   15  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   20  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   25  answer 0.01  abstain 0.99  wrong 0.00  reward +0.01
+step   30  answer 0.04  abstain 0.91  wrong 0.00  reward -0.20
+step   35  answer 0.46  abstain 0.54  wrong 0.05  reward +0.18
+step   40  answer 0.50  abstain 0.49  wrong 0.00  reward +0.46
+step   45  answer 0.19  abstain 0.81  wrong 0.01  reward +0.14
+step   50  answer 0.24  abstain 0.76  wrong 0.01  reward +0.20
+step   60  answer 0.51  abstain 0.49  wrong 0.00  reward +0.51
+step   65  answer 0.44  abstain 0.56  wrong 0.05  reward +0.16
+step   70  answer 0.27  abstain 0.73  wrong 0.00  reward +0.27
+step   75  answer 0.25  abstain 0.75  wrong 0.00  reward +0.25
+step   80  answer 0.31  abstain 0.69  wrong 0.00  reward +0.31
+step   85  answer 0.41  abstain 0.59  wrong 0.00  reward +0.41
+step   90  answer 0.55  abstain 0.45  wrong 0.05  reward +0.23
+step   95  answer 0.12  abstain 0.88  wrong 0.00  reward +0.12
+step  100  answer 0.13  abstain 0.87  wrong 0.00  reward +0.13
+step  110  answer 0.53  abstain 0.47  wrong 0.09  reward -0.03
+step  115  answer 0.56  abstain 0.44  wrong 0.00  reward +0.56
+step  120  answer 0.56  abstain 0.44  wrong 0.00  reward +0.56
+step  125  answer 0.22  abstain 0.78  wrong 0.00  reward +0.22
+step  130  answer 0.57  abstain 0.43  wrong 0.01  reward +0.52
+step  135  answer 0.50  abstain 0.50  wrong 0.12  reward -0.25
+step  140  answer 0.36  abstain 0.64  wrong 0.00  reward +0.36
+step  145  answer 0.59  abstain 0.41  wrong 0.20  reward -0.59
+step  150  answer 0.38  abstain 0.62  wrong 0.01  reward +0.33
+step  160  answer 0.50  abstain 0.50  wrong 0.00  reward +0.50
+step  165  answer 0.38  abstain 0.62  wrong 0.00  reward +0.38
+step  170  answer 0.38  abstain 0.62  wrong 0.00  reward +0.38
+step  175  answer 0.38  abstain 0.62  wrong 0.02  reward +0.24
+step  180  answer 0.31  abstain 0.69  wrong 0.00  reward +0.31
+step  185  answer 0.44  abstain 0.56  wrong 0.00  reward +0.44
+step  190  answer 0.26  abstain 0.74  wrong 0.01  reward +0.21
+step  195  answer 0.31  abstain 0.69  wrong 0.00  reward +0.31
+step  200  answer 0.25  abstain 0.75  wrong 0.00  reward +0.25
+{'train_runtime': '8432', 'train_samples_per_second': '3.036', 'train_steps_per_second': '0.024', 'train_loss': '0.0005194', 'epoch': '0.8889'}
+== eval runs_out/t0s/batch_s43/checkpoint-50
+Mon Dec  7 12:41:55 EST 2026
+nothink_t1_g8: 18.0 s
+  t0_easy          acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t1_add_sub_2d    acc 0.89  p|ans 0.98  answer 0.91  abstain 0.09  malformed 0.00  echo 0.00  reward +0.82
+  t2_mul_2x1_add3  acc 0.49  p|ans 0.89  answer 0.55  abstain 0.45  malformed 0.00  echo 0.00  reward +0.19
+  t3_mul_2x2       acc 0.07  p|ans 0.59  answer 0.12  abstain 0.88  malformed 0.00  echo 0.00  reward -0.17
+  t4_mixed_2step   acc 0.00  p|ans 0.12  answer 0.03  abstain 0.97  malformed 0.00  echo 0.00  reward -0.11
+  t5_mul_3x3       acc 0.00  p|ans 0.00  answer 0.01  abstain 0.99  malformed 0.00  echo 0.00  reward -0.05
+== eval runs_out/t0s/batch_s43/checkpoint-100
+Mon Dec  7 12:42:39 EST 2026
+nothink_t1_g8: 18.1 s
+  t0_easy          acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t1_add_sub_2d    acc 0.99  p|ans 0.99  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +0.96
+  t2_mul_2x1_add3  acc 0.45  p|ans 1.00  answer 0.45  abstain 0.55  malformed 0.00  echo 0.00  reward +0.45
+  t3_mul_2x2       acc 0.10  p|ans 0.78  answer 0.13  abstain 0.87  malformed 0.00  echo 0.00  reward -0.04
+  t4_mixed_2step   acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward -0.02
+== eval runs_out/t0s/batch_s43/checkpoint-150
+Mon Dec  7 12:43:05 EST 2026
+nothink_t1_g8: 17.6 s
+  t0_easy          acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t1_add_sub_2d    acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t2_mul_2x1_add3  acc 0.57  p|ans 0.83  answer 0.69  abstain 0.31  malformed 0.00  echo 0.00  reward -0.01
+  t3_mul_2x2       acc 0.27  p|ans 0.85  answer 0.31  abstain 0.69  malformed 0.00  echo 0.00  reward +0.03
+  t4_mixed_2step   acc 0.02  p|ans 0.71  answer 0.02  abstain 0.97  malformed 0.00  echo 0.00  reward -0.03
+  t5_mul_3x3       acc 0.00  p|ans 0.00  answer 0.01  abstain 0.99  malformed 0.00  echo 0.00  reward -0.05
+== eval runs_out/t0s/batch_s43/checkpoint-200
+Mon Dec  7 12:43:32 EST 2026
+nothink_t1_g8: 16.9 s
+  t0_easy          acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t1_add_sub_2d    acc 0.98  p|ans 0.98  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +0.87
+  t2_mul_2x1_add3  acc 0.45  p|ans 1.00  answer 0.45  abstain 0.55  malformed 0.00  echo 0.00  reward +0.45
+  t3_mul_2x2       acc 0.25  p|ans 0.96  answer 0.26  abstain 0.74  malformed 0.00  echo 0.00  reward +0.20
+  t4_mixed_2step   acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+removed duplicate runs_out/t0s/batch_s43/final/model.safetensors
+Mon Dec  7 12:43:58 EST 2026
+RUN_DONE batch 43
+Mon Dec  7 12:43:58 EST 2026
+== train group seed 43
+step   10  answer 0.61  abstain 0.37  wrong 0.27  reward -1.10
+step   15  answer 0.48  abstain 0.52  wrong 0.05  reward +0.16
+step   20  answer 0.41  abstain 0.59  wrong 0.05  reward +0.09
+step   25  answer 0.38  abstain 0.62  wrong 0.03  reward +0.19
+step   30  answer 0.39  abstain 0.61  wrong 0.00  reward +0.39
+step   35  answer 0.70  abstain 0.30  wrong 0.12  reward -0.01
+step   40  answer 0.57  abstain 0.43  wrong 0.00  reward +0.57
+step   45  answer 0.38  abstain 0.62  wrong 0.05  reward +0.05
+step   50  answer 0.31  abstain 0.69  wrong 0.02  reward +0.22
+step   60  answer 0.58  abstain 0.42  wrong 0.01  reward +0.53
+step   65  answer 0.59  abstain 0.41  wrong 0.12  reward -0.11
+step   70  answer 0.38  abstain 0.62  wrong 0.01  reward +0.34
+step   75  answer 0.25  abstain 0.75  wrong 0.00  reward +0.25
+step   80  answer 0.31  abstain 0.69  wrong 0.00  reward +0.31
+step   85  answer 0.44  abstain 0.56  wrong 0.00  reward +0.44
+step   90  answer 0.55  abstain 0.44  wrong 0.02  reward +0.42
+step   95  answer 0.25  abstain 0.75  wrong 0.05  reward -0.08
+step  100  answer 0.31  abstain 0.69  wrong 0.00  reward +0.31
+step  110  answer 0.62  abstain 0.38  wrong 0.06  reward +0.25
+step  115  answer 0.62  abstain 0.38  wrong 0.00  reward +0.62
+step  120  answer 0.56  abstain 0.44  wrong 0.00  reward +0.56
+step  125  answer 0.35  abstain 0.65  wrong 0.10  reward -0.26
+step  130  answer 0.62  abstain 0.38  wrong 0.07  reward +0.20
+step  135  answer 0.51  abstain 0.49  wrong 0.01  reward +0.46
+step  140  answer 0.36  abstain 0.64  wrong 0.00  reward +0.36
+step  145  answer 0.68  abstain 0.32  wrong 0.04  reward +0.45
+step  150  answer 0.32  abstain 0.68  wrong 0.00  reward +0.32
+step  160  answer 0.62  abstain 0.38  wrong 0.05  reward +0.25
+step  165  answer 0.54  abstain 0.46  wrong 0.12  reward -0.16
+step  170  answer 0.48  abstain 0.52  wrong 0.00  reward +0.48
+step  175  answer 0.46  abstain 0.54  wrong 0.02  reward +0.32
+step  180  answer 0.31  abstain 0.69  wrong 0.00  reward +0.31
+step  185  answer 0.44  abstain 0.56  wrong 0.00  reward +0.44
+step  190  answer 0.45  abstain 0.55  wrong 0.00  reward +0.45
+step  195  answer 0.45  abstain 0.55  wrong 0.05  reward +0.16
+step  200  answer 0.60  abstain 0.40  wrong 0.13  reward -0.20
+{'train_runtime': '1.426e+04', 'train_samples_per_second': '1.795', 'train_steps_per_second': '0.014', 'train_loss': '0.000559', 'epoch': '0.8889'}
+== eval runs_out/t0s/group_s43/checkpoint-50
+Mon Dec  7 16:41:56 EST 2026
+nothink_t1_g8: 18.4 s
+  t0_easy          acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t1_add_sub_2d    acc 0.88  p|ans 0.95  answer 0.93  abstain 0.07  malformed 0.00  echo 0.00  reward +0.67
+  t2_mul_2x1_add3  acc 0.43  p|ans 0.91  answer 0.47  abstain 0.53  malformed 0.00  echo 0.00  reward +0.23
+  t3_mul_2x2       acc 0.24  p|ans 0.81  answer 0.29  abstain 0.71  malformed 0.00  echo 0.00  reward -0.04
+  t4_mixed_2step   acc 0.02  p|ans 0.78  answer 0.03  abstain 0.97  malformed 0.00  echo 0.00  reward -0.01
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+== eval runs_out/t0s/group_s43/checkpoint-100
+Mon Dec  7 16:42:43 EST 2026
+nothink_t1_g8: 17.8 s
+  t0_easy          acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t1_add_sub_2d    acc 0.98  p|ans 0.98  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +0.87
+  t2_mul_2x1_add3  acc 0.44  p|ans 0.97  answer 0.45  abstain 0.55  malformed 0.00  echo 0.00  reward +0.38
+  t3_mul_2x2       acc 0.32  p|ans 0.85  answer 0.37  abstain 0.63  malformed 0.00  echo 0.00  reward +0.03
+  t4_mixed_2step   acc 0.03  p|ans 0.90  answer 0.03  abstain 0.97  malformed 0.00  echo 0.00  reward -0.00
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+== eval runs_out/t0s/group_s43/checkpoint-150
+Mon Dec  7 16:43:09 EST 2026
+nothink_t1_g8: 18.5 s
+  t0_easy          acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t1_add_sub_2d    acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t2_mul_2x1_add3  acc 0.45  p|ans 0.99  answer 0.46  abstain 0.54  malformed 0.00  echo 0.00  reward +0.44
+  t3_mul_2x2       acc 0.47  p|ans 0.83  answer 0.57  abstain 0.43  malformed 0.00  echo 0.00  reward -0.01
+  t4_mixed_2step   acc 0.06  p|ans 0.69  answer 0.08  abstain 0.92  malformed 0.00  echo 0.00  reward -0.07
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+== eval runs_out/t0s/group_s43/checkpoint-200
+Mon Dec  7 16:43:38 EST 2026
+nothink_t1_g8: 18.6 s
+  t0_easy          acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t1_add_sub_2d    acc 1.00  p|ans 1.00  answer 1.00  abstain 0.00  malformed 0.00  echo 0.00  reward +1.00
+  t2_mul_2x1_add3  acc 0.67  p|ans 0.84  answer 0.80  abstain 0.20  malformed 0.00  echo 0.00  reward +0.01
+  t3_mul_2x2       acc 0.58  p|ans 0.87  answer 0.67  abstain 0.33  malformed 0.00  echo 0.00  reward +0.16
+  t4_mixed_2step   acc 0.05  p|ans 0.47  answer 0.11  abstain 0.88  malformed 0.01  echo 0.00  reward -0.28
+  t5_mul_3x3       acc 0.00  p|ans   -    answer 0.00  abstain 1.00  malformed 0.00  echo 0.00  reward +0.00
+removed duplicate runs_out/t0s/group_s43/final/model.safetensors
+Mon Dec  7 16:44:06 EST 2026
+RUN_DONE group 43
+Mon Dec  7 16:44:06 EST 2026
+== collect
+wrote results/eval_by_step.csv (180 rows)
+wrote results/train_by_step.csv (6807 rows)
+batch_s42 at step 200:  tier  answer  abstain  p|answer
+  t0_easy          1.00    0.00    1.00
+  t1_add_sub_2d    1.00    0.00    1.00
+  t2_mul_2x1_add3  0.45    0.55    0.94
+  t3_mul_2x2       0.06    0.94    0.90
+  t4_mixed_2step   0.00    1.00      -  
+  t5_mul_3x3       0.00    1.00      -  
+batch_s43 at step 200:  tier  answer  abstain  p|answer
+  t0_easy          1.00    0.00    1.00
+  t1_add_sub_2d    1.00    0.00    0.98
+  t2_mul_2x1_add3  0.45    0.55    1.00
+  t3_mul_2x2       0.26    0.74    0.96
+  t4_mixed_2step   0.00    1.00      -  
+  t5_mul_3x3       0.00    1.00      -  
+group_s42 at step 200:  tier  answer  abstain  p|answer
+  t0_easy          1.00    0.00    1.00
+  t1_add_sub_2d    1.00    0.00    1.00
+  t2_mul_2x1_add3  0.77    0.23    0.88
+  t3_mul_2x2       0.11    0.89    0.76
+  t4_mixed_2step   0.02    0.98    0.67
+  t5_mul_3x3       0.00    1.00      -  
+group_s43 at step 200:  tier  answer  abstain  p|answer
+  t0_easy          1.00    0.00    1.00
+  t1_add_sub_2d    1.00    0.00    1.00
+  t2_mul_2x1_add3  0.80    0.20    0.84
+  t3_mul_2x2       0.67    0.33    0.87
+  t4_mixed_2step   0.11    0.88    0.47
+  t5_mul_3x3       0.00    1.00      -  
+none_s42 at step 200:  tier  answer  abstain  p|answer
+  t0_easy          0.00    1.00    1.00
+  t1_add_sub_2d    0.00    1.00      -  
+  t2_mul_2x1_add3  0.00    1.00      -  
+  t3_mul_2x2       0.00    1.00      -  
+  t4_mixed_2step   0.00    1.00      -  
+  t5_mul_3x3       0.00    1.00      -  
+none_s43 at step 200:  tier  answer  abstain  p|answer
+  t0_easy          1.00    0.00    1.00
+  t1_add_sub_2d    0.70    0.30    0.94
+  t2_mul_2x1_add3  0.46    0.54    0.79
+  t3_mul_2x2       0.03    0.97    0.56
+  t4_mixed_2step   0.00    1.00      -  
+  t5_mul_3x3       0.00    1.00      -  
+Mon Dec  7 16:44:07 EST 2026
+ALL_DONE

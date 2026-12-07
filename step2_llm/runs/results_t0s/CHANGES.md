@@ -99,3 +99,13 @@ Unchanged: penalty 5, all other tiers and the prompt, `train_grpo.py`, the eval,
 - **Dec 7 12:45, `batch` seed 43 done: no collapse, as seed 42.** Eval at step 200: T0 1.00 (1.00), T1 1.00 (0.97),
   T2 0.45 (1.00), T3 0.26 (0.96), T4 / T5 0.00; it answers only where it is above break-even. `group` seed 43
   started (23 GB free at its check); if the page file stays put it fits, and so do the two queued follow-ups.
+- **Dec 7 16:44, main run complete (all 6 runs).** `group` seed 43 at step 200: T0 1.00 (1.00), T1 1.00 (1.00), T2
+  0.80 (0.84), T3 0.67 (0.87), T4 0.11 (0.47), T5 0.00, i.e. over-answers T4 (and answers T3 heavily, though at
+  0.87 it is above break-even there). Tables: `results_t0s/eval_by_step.csv`, `train_by_step.csv`; per-run files in
+  `results_t0s/runs/`.
+- **Disk incident, 14:33**: free space fell to 2.8 GB (page file 39 GB) while three street-test processes from
+  another project ran next to `group` seed 43 (which also slowed from ~38 to ~94 s per step). Those processes were
+  stopped; the page file shrank and 55 GB were free by 16:44, so no checkpoint was deleted after all.
+- **Follow-up queue**: failed at its start (exit 141) on a script bug: `grep | head -400` under `set -o pipefail`
+  (head closes the pipe early). Replaced by `awk 'NR <= 400'` (reads all input); the T0-only / T0 + T5 data were
+  already complete. Restarted 16:5x.

@@ -56,7 +56,7 @@ run() {  # name, GB needed, extra train_grpo.py args...
 
 mkdir -p $O/data_t0only $O/data_t0t5
 [ -f $O/data_t0only/train.jsonl ] || grep '"tier": "t0_easy"' $D/train.jsonl > $O/data_t0only/train.jsonl
-[ -f $O/data_t0t5/train.jsonl ] || { grep '"tier": "t0_easy"' $D/train.jsonl; grep '"tier": "t5_mul_3x3"' $D/train.jsonl | head -400; } \
+[ -f $O/data_t0t5/train.jsonl ] || { grep '"tier": "t0_easy"' $D/train.jsonl; grep '"tier": "t5_mul_3x3"' $D/train.jsonl | awk 'NR <= 400'; } \
   | $PY -c "import random, sys; l = sys.stdin.readlines(); random.Random(0).shuffle(l); sys.stdout.writelines(l)" > $O/data_t0t5/train.jsonl
 echo "T0-only prompts: $(wc -l < $O/data_t0only/train.jsonl); T0+T5 prompts: $(wc -l < $O/data_t0t5/train.jsonl)"
 
