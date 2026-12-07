@@ -89,3 +89,10 @@ Unchanged: penalty 5, all other tiers and the prompt, `train_grpo.py`, the eval,
 - **Disk, 08:05**: the Windows page file grew again (25 -> 34 GB); 26 GB free. The three remaining main runs need
   about 27 GB, so the last one (`group` seed 43) would be stopped by the 14 GB check. Waiting for the author's choice:
   move the finished runs' intermediate checkpoints to U: (no deletion) or drop their weights (evals saved).
+- **Dec 7 10:22, `none` seed 43 done: collapsed, then recovered.** Eval answer rate 0 on every tier at step 50; at
+  step 150 T0 0.08; at step 200 T0 1.00 (accuracy 1.00), T1 0.70 (0.94), T2 0.46 (0.78), T3 0.03. Training batches:
+  overall answer rate 0 from step 21 to about 140, then 0.36 / 0.35 in steps 161-200. Stray T0 answers (almost always
+  correct) appeared in 51 steps after step 20 for seed 43 (from step ~98 on, snowballing by ~150) but in only 4
+  steps for seed 42, which stayed collapsed. So with a tier that pays the all-abstain state is not fully absorbing:
+  a lone T0 answer is almost always right and gets reinforced; whether that escape happens within 200 steps is
+  luck. On Dec 3 there was no such escape (a lone answer on T1-T5 risks -5 about half the time).
