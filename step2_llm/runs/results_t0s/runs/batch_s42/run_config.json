@@ -1,0 +1,17 @@
+{
+  "scale": "batch",
+  "model": "checkpoints/warmup_t0s",
+  "data": "data_t0s/train.jsonl",
+  "out": "runs_out/t0s/batch_s42",
+  "lr": 2e-06,
+  "epochs": 1.0,
+  "max_steps": 200,
+  "prompts_per_step": 16,
+  "per_device_batch": 32,
+  "save_steps": 50,
+  "penalty": 5.0,
+  "seed": 42,
+  "dtype": "float32",
+  "accum": 4,
+  "completions_per_step": 128
+}

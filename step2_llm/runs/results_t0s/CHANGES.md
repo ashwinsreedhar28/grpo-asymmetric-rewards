@@ -74,3 +74,11 @@ Unchanged: penalty 5, all other tiers and the prompt, `train_grpo.py`, the eval,
 - **Dec 7, disk**: deleted the Dec 6 warm-up model (`checkpoints/warmup_t0`, 2.3 GB; author's go-ahead). Nothing uses
   it; its eval summary, samples and training set are kept in `results_t0/warmup/`, and it can be rebuilt from
   `results_t0/logs/run_t0.sh` (about 25 min).
+- **Dec 7 05:40, `batch` seed 42 done: did NOT collapse.** Eval at step 200: T0 answers 1.00 (accuracy 1.00), T1
+  1.00 (1.00), T2 0.45 (0.93), T3 0.06, T4 / T5 0.00, i.e. close to the policy the rewards ask for (answer only
+  where accuracy > 0.83). Correction to the earlier reading: `batch` and `none` have the same proportions between
+  prompts but `batch`'s steps are about 2.5 times smaller (divided by the batch reward spread). On Dec 3 (no tier
+  that pays) both collapsed, so step size looked irrelevant; with single-digit T0, the smaller steps let T0's pull
+  act and `batch` keeps answering where it should while `none` collapses. analyze_advantages.py's reading updated.
+  Seed 43 will show whether this holds. (A `none` run at about 1/2.5 the learning rate would test it directly;
+  not queued.)

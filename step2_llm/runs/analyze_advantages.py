@@ -79,8 +79,13 @@ def main() -> None:
           "## Reading", "",
           "- Under `none` and `batch` (same proportions), only prompts whose 8 samples are correct or ABSTAIN pull "
           "toward answering, about +10 % of the total; prompts with a -5 wrong answer pull toward abstaining at "
-          "about -110 %. T0 contributes +2 %. The net push is almost all toward abstaining, so the shared tendency to "
-          "abstain grows on every tier, T0 included: the Dec 3 and Dec 7 collapse.",
+          "about -110 %. T0 contributes +2 %. The net push is almost all toward abstaining: the Dec 3 collapse of both "
+          "and the Dec 7 collapse of `none`.",
+          "- Same proportions do not mean the same run: `batch` divides every advantage by the batch spread (about "
+          "2.5), so its steps are about 2.5 times smaller. On Dec 7 (with single-digit T0) `batch` seed 42 did NOT "
+          "collapse (T0 and T1 answered 1.00 at 1.00 accuracy, T2 0.45 at 0.93, T3-T5 abstained) while `none` "
+          "collapsed by step 10. With a tier that pays, the size of the step decides whether T0's small pull acts "
+          "before abstaining spreads; without one (Dec 3) both collapse.",
           "- Under `group`, the correct-or-ABSTAIN prompts have a small spread and are amplified to +53 to +61 %; "
           "T0 and T1 pull toward answering (+12 to +17 %). The net is still toward abstaining but about half as "
           "strong, and the easy tiers keep answering (Dec 3: T1 answered at 1.00 by step 200).",
