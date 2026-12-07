@@ -32,6 +32,21 @@
 Unchanged: penalty 5, all other tiers and the prompt, `train_grpo.py`, the eval, 200 steps per run (`--max-steps
 200`, as Dec 6), seeds 42 and 43, the order (seed by seed: none, batch, group).
 
+## Added Dec 7
+
+3. **`analyze_advantages.py` + `results_t0s/advantage_analysis.md`** (no GPU): which prompts and tiers push toward
+   answering or abstaining under each rule, from the warm-up samples (8 per problem = one GRPO group), scored with
+   Vidhya's checker. Why: to explain the collapse instead of only reporting it. Result: under `none` / `batch` only
+   prompts whose samples are correct or ABSTAIN pull toward answering (about +10 % of the total pull) against about
+   -110 % from prompts with a -5 wrong answer; `group` amplifies the former to +53-61 %. The difference between the
+   rules is per prompt (spread inside each group of 8), not per tier (the tiers' spreads are similar). An earlier,
+   per-tier version of this analysis suggested `group` equalises the tiers; that was wrong and was replaced.
+   The two warm-up sample files it reads are committed (`results/warmup/`, `results_t0s/warmup/`).
+4. **`results_t0s/logs/run_ablations.sh`**, queued to start after the main run: two `none` runs, seed 42, same
+   warm-up. (A) T0 + T1 training prompts only, 100 steps: if `none` keeps answering without the -5-heavy tiers, the
+   interference reading is confirmed. (B) all tiers at penalty 2, 200 steps: does the collapse depend on how heavy
+   the penalty is? Only `train_grpo.py` flags differ (`--data`, `--max-steps`, `--penalty`). About 3 h.
+
 ## Run log
 
 - **Dec 7, warm-up** (gate passed): accuracy when answering T0 0.90, T1 0.80, T2 0.55, T3 0.49, T4 0.04, T5 0.00;
