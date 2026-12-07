@@ -58,3 +58,9 @@ Unchanged: penalty 5, all other tiers and the prompt, `train_grpo.py`, the eval,
   with about ten times the weight; abstaining generalises across tiers and takes T0 with it. So with `none`, a tier
   that pays is not enough; the collapse comes from cross-tier interference, not only from the per-tier optimum.
   Continued as planned (the remaining runs show whether `batch` / `group` differ and whether seed 43 repeats it).
+- **Dec 7 03:20, `none` seed 42 done** (200 steps): eval answer rate at step 50 T0 0.01, T1 0.02, others <= 0.01;
+  from step 100 on only T0 answers 0.3 % of samples (always correct), every other tier 0. Same collapse as Dec 3.
+- **Disk**: the run used 9 GB as expected, but free space fell 79 -> 54 GB (about 14 GB taken outside this project).
+  At 9 GB per run the main run should finish with about 9 GB free, below the 12 GB the queued follow-ups check for,
+  so they would stop cleanly. Nothing deleted; options left to the author (e.g. drop the intermediate checkpoints'
+  weights, whose evals are already saved).
