@@ -71,3 +71,6 @@ Unchanged: penalty 5, all other tiers and the prompt, `train_grpo.py`, the eval,
   collapses, the hard tier drags T0 into abstaining. Penalty 2 (200 steps) stays queued after them. To fit the disk,
   these runs save a checkpoint only at their last step (`--save-steps 100`); `step_metrics.jsonl` still logs every
   step. Each run checks free space first and is skipped (not failed) if short.
+- **Dec 7, disk**: deleted the Dec 6 warm-up model (`checkpoints/warmup_t0`, 2.3 GB; author's go-ahead). Nothing uses
+  it; its eval summary, samples and training set are kept in `results_t0/warmup/`, and it can be rebuilt from
+  `results_t0/logs/run_t0.sh` (about 25 min).
