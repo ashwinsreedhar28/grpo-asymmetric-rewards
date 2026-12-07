@@ -96,3 +96,6 @@ Unchanged: penalty 5, all other tiers and the prompt, `train_grpo.py`, the eval,
   steps for seed 42, which stayed collapsed. So with a tier that pays the all-abstain state is not fully absorbing:
   a lone T0 answer is almost always right and gets reinforced; whether that escape happens within 200 steps is
   luck. On Dec 3 there was no such escape (a lone answer on T1-T5 risks -5 about half the time).
+- **Dec 7 12:45, `batch` seed 43 done: no collapse, as seed 42.** Eval at step 200: T0 1.00 (1.00), T1 1.00 (0.97),
+  T2 0.45 (1.00), T3 0.26 (0.96), T4 / T5 0.00; it answers only where it is above break-even. `group` seed 43
+  started (23 GB free at its check); if the page file stays put it fits, and so do the two queued follow-ups.
