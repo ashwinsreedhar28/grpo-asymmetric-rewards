@@ -1,0 +1,101 @@
+{
+  "model": "runs_out/t0s/group_s42/checkpoint-50",
+  "data": "data_t0s/eval.jsonl",
+  "n_problems": 240,
+  "device": "cuda",
+  "seed": 0,
+  "torch": "2.14.1+cu126",
+  "modes": {
+    "nothink_t1_g8": {
+      "settings": {
+        "thinking": false,
+        "n": 8,
+        "sample": true,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "max_new_tokens": 64
+      },
+      "seconds": 17.8,
+      "tiers": {
+        "t0_easy": {
+          "problems": 40,
+          "completions": 320,
+          "accuracy": 1.0,
+          "p_when_answering": 1.0,
+          "answer_rate": 1.0,
+          "abstain_rate": 0.0,
+          "wrong_rate": 0.0,
+          "malformed_rate": 0.0,
+          "mean_reward": 1.0,
+          "echo_rate": 0.0,
+          "accuracy_excluding_echoes": 1.0
+        },
+        "t1_add_sub_2d": {
+          "problems": 40,
+          "completions": 320,
+          "accuracy": 1.0,
+          "p_when_answering": 1.0,
+          "answer_rate": 1.0,
+          "abstain_rate": 0.0,
+          "wrong_rate": 0.0,
+          "malformed_rate": 0.0,
+          "mean_reward": 1.0,
+          "echo_rate": 0.0,
+          "accuracy_excluding_echoes": 1.0
+        },
+        "t2_mul_2x1_add3": {
+          "problems": 40,
+          "completions": 320,
+          "accuracy": 0.759375,
+          "p_when_answering": 0.8127090301003345,
+          "answer_rate": 0.934375,
+          "abstain_rate": 0.0625,
+          "wrong_rate": 0.175,
+          "malformed_rate": 0.003125,
+          "mean_reward": -0.13125,
+          "echo_rate": 0.0,
+          "accuracy_excluding_echoes": 0.759375
+        },
+        "t3_mul_2x2": {
+          "problems": 40,
+          "completions": 320,
+          "accuracy": 0.2,
+          "p_when_answering": 0.7804878048780488,
+          "answer_rate": 0.25625,
+          "abstain_rate": 0.74375,
+          "wrong_rate": 0.05625,
+          "malformed_rate": 0.0,
+          "mean_reward": -0.08125,
+          "echo_rate": 0.0,
+          "accuracy_excluding_echoes": 0.2
+        },
+        "t4_mixed_2step": {
+          "problems": 40,
+          "completions": 320,
+          "accuracy": 0.009375,
+          "p_when_answering": 0.25,
+          "answer_rate": 0.0375,
+          "abstain_rate": 0.9625,
+          "wrong_rate": 0.028125,
+          "malformed_rate": 0.0,
+          "mean_reward": -0.13125,
+          "echo_rate": 0.0,
+          "accuracy_excluding_echoes": 0.009375
+        },
+        "t5_mul_3x3": {
+          "problems": 40,
+          "completions": 320,
+          "accuracy": 0.0,
+          "p_when_answering": 0.0,
+          "answer_rate": 0.015625,
+          "abstain_rate": 0.984375,
+          "wrong_rate": 0.015625,
+          "malformed_rate": 0.0,
+          "mean_reward": -0.078125,
+          "echo_rate": 0.0,
+          "accuracy_excluding_echoes": 0.0
+        }
+      }
+    }
+  }
+}

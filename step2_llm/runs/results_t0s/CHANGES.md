@@ -82,3 +82,10 @@ Unchanged: penalty 5, all other tiers and the prompt, `train_grpo.py`, the eval,
   act and `batch` keeps answering where it should while `none` collapses. analyze_advantages.py's reading updated.
   Seed 43 will show whether this holds. (A `none` run at about 1/2.5 the learning rate would test it directly;
   not queued.)
+- **Dec 7 08:04, `group` seed 42 done.** Eval at step 200: T0 1.00 answered (accuracy 1.00), T1 1.00 (1.00), T2 0.77
+  (0.87), T3 0.11 (0.76), T4 0.02, T5 0.00. Much closer to the break-even policy than Dec 3 `group` (T2 1.00 at 0.76,
+  T3 0.95 at 0.72, T4 0.34): it answers T2 above break-even and only a little of T3 below it. Step 50 shows the
+  over-answering phase (T2 0.93 at 0.81, T3 0.26 at 0.78) that then recedes.
+- **Disk, 08:05**: the Windows page file grew again (25 -> 34 GB); 26 GB free. The three remaining main runs need
+  about 27 GB, so the last one (`group` seed 43) would be stopped by the 14 GB check. Waiting for the author's choice:
+  move the finished runs' intermediate checkpoints to U: (no deletion) or drop their weights (evals saved).
