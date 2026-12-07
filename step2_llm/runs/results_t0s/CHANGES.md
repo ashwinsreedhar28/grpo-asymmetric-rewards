@@ -34,4 +34,12 @@ Unchanged: penalty 5, all other tiers and the prompt, `train_grpo.py`, the eval,
 
 ## Run log
 
-(filled in as the run goes)
+- **Dec 7, warm-up** (gate passed): accuracy when answering T0 0.90, T1 0.80, T2 0.55, T3 0.49, T4 0.04, T5 0.00;
+  abstain rates 0.33-0.48. T0 is now above the 0.83 break-even (Dec 6: 0.81); T1 also rose (0.70 -> 0.80).
+- **Dec 7, `none` seed 42, first 30 steps**: still collapses. Training-batch answer rate on T0 0.25 (step 4) ->
+  0.16 (step 7) -> 0 from step 10, although every T0 answer at steps 4 and 7 was correct; all tiers 0 from step 10.
+  Reading: inside a T0 group answering beats abstaining (+1 vs 0), so T0 alone pushes toward answering, but T0 is
+  11 % of the prompts with advantages of about +-0.5, while the hard tiers give -5 penalties and push abstaining
+  with about ten times the weight; abstaining generalises across tiers and takes T0 with it. So with `none`, a tier
+  that pays is not enough; the collapse comes from cross-tier interference, not only from the per-tier optimum.
+  Continued as planned (the remaining runs show whether `batch` / `group` differ and whether seed 43 repeats it).
