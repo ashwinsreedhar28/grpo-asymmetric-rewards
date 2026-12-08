@@ -23,7 +23,7 @@ Proposal: [`docs/proposal.pdf`](docs/proposal.pdf)
 docs/               proposal, Step 1 summary (final report goes here too)
 step1_toy/          answer-or-abstain toy problem: derivation PDF, phase diagram, code
 step2_llm/          Qwen3-0.6B + TRL experiments (in progress)
-step3_case_study/   analysis of the code-review GRPO logs (in progress)
+step3_case_study/   analysis of the code-review GRPO logs (done: README has the findings)
 ```
 
 ## Running Step 1
