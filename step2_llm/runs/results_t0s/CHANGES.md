@@ -109,3 +109,10 @@ Unchanged: penalty 5, all other tiers and the prompt, `train_grpo.py`, the eval,
 - **Follow-up queue**: failed at its start (exit 141) on a script bug: `grep | head -400` under `set -o pipefail`
   (head closes the pipe early). Replaced by `awk 'NR <= 400'` (reads all input); the T0-only / T0 + T5 data were
   already complete. Restarted 16:5x.
+- **Dec 7 ~19:00, follow-up A1 `none` T0 only (100 steps) done: keeps answering, as Step 1 predicts.** Training-batch
+  T0 answer rate 0.86 in steps 1-10, 1.00 from step 11 on. Eval at step 100 (all tiers, though trained on T0 only):
+  T0 1.00 answered (accuracy 1.00), T1 1.00 (0.94), T2 1.00 (0.61), T3 1.00 (0.61), T4 0.97 (0.07), T5 0.93 (0.00).
+  The answering tendency spreads to tiers never trained on, including ones where answering loses badly: the same
+  cross-tier sharing as the collapse, in the other direction. Files: `results_t0s/followups/none_t0only_s42/`.
+- **Follow-up A2 `none` T0 + T5 (equal shares), in progress** (11 of 100 steps at commit time): training-batch
+  answer rates steps 1-5: T0 0.52, T5 0.39 / steps 6-10: T0 0.12, T5 0.03 / steps 11-20: T0 0.1, T5 0.0. `results_t0s/followups/none_t0t5_s42_partial/step_metrics.jsonl` (to be replaced by the full run).
