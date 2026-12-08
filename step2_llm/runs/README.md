@@ -5,9 +5,10 @@ Scripts for the three training runs on Qwen3-0.6B. They use Vidhya's Step 2a cod
 
 ## Setup
 
-1. Put Vidhya's code where the scripts can find it: unzip `step2_for_team.zip` into `step2_llm/` (giving
-   `step2_llm/step2-llmtaskanswerchecker/`), or set `STEP2A_DIR` to that folder. Once her PR lands in `step2_llm/`,
-   no extra step is needed.
+1. Nothing to unpack: the scripts load `step2_llm/step2-llmtaskanswerchecker/`, the snapshot of Vidhya's
+   `step2_for_team.zip` that every reported run used (`STEP2A_DIR` overrides it). It is searched before `step2_llm/`,
+   where her later version lives, because that version's `tasks.py`, data and eval script differ. SHA-256 of the
+   snapshot: `checker.py` de15978b…, `tasks.py` 2a672137…, `trl_integration.py` d61dc197…, `zero_shot_check.py` 28172ae3….
 2. `pip install -r requirements.txt` (checked against TRL 1.19.0).
 3. Run everything from `step2_llm/runs/`.
 

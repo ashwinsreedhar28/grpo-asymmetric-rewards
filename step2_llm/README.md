@@ -1,6 +1,8 @@
 # Step 2: Qwen3-0.6B with TRL GRPOTrainer
 
-Status: 2a done (Vidhya, in `step2_for_team.zip` until her PR lands). 2b scripts in [`runs/`](runs/README.md).
+Status: done. 2b scripts and results in [`runs/`](runs/README.md); main results in `runs/results_t0s/`, follow-ups in `runs/results_t0s/followups/`.
+
+Two copies of Vidhya's 2a code live here. `step2-llmtaskanswerchecker/` is the `step2_for_team.zip` snapshot that every reported run used, and `runs/` loads it first. The files at the top of `step2_llm/` are her later version (PR #3), with its own training pipeline; its `tasks.py`, data and eval script differ, so it is not what the runs used.
 
 **2a (Vidhya):** arithmetic prompts at several difficulty levels, an `ABSTAIN` option, and a checker that scores +1 correct, −5 wrong, 0 abstain, with tests.
 

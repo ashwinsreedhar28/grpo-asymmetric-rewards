@@ -13,10 +13,11 @@ STEP2_DIR = RUNS_DIR.parent
 def step2a_dir() -> Path:
     """Folder holding Vidhya's checker.py / tasks.py / trl_integration.py.
 
-    Looks in $STEP2A_DIR, then step2_llm/, then step2_llm/step2-llmtaskanswerchecker/ (the folder name in
-    step2_for_team.zip).
+    Looks in $STEP2A_DIR, then step2_llm/step2-llmtaskanswerchecker/, then step2_llm/. The middle one is the
+    snapshot of step2_for_team.zip that every reported run used; it comes before step2_llm/ so that Vidhya's later
+    version there (PR #3: different tasks.py, data and eval script) does not change what these scripts load.
     """
-    candidates = [os.environ.get("STEP2A_DIR"), STEP2_DIR, STEP2_DIR / "step2-llmtaskanswerchecker"]
+    candidates = [os.environ.get("STEP2A_DIR"), STEP2_DIR / "step2-llmtaskanswerchecker", STEP2_DIR]
     for c in candidates:
         if c and (Path(c) / "checker.py").exists():
             return Path(c).resolve()
