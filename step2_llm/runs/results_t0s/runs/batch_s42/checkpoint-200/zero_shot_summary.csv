@@ -1,0 +1,7 @@
+mode,tier,problems,completions,accuracy,p_when_answering,answer_rate,abstain_rate,wrong_rate,malformed_rate,mean_reward,echo_rate,accuracy_excluding_echoes
+nothink_t1_g8,t0_easy,40,320,1.0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0
+nothink_t1_g8,t1_add_sub_2d,40,320,1.0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0
+nothink_t1_g8,t2_mul_2x1_add3,40,320,0.425,0.9379310344827586,0.453125,0.546875,0.028125,0.0,0.284375,0.0,0.425
+nothink_t1_g8,t3_mul_2x2,40,320,0.05625,0.9,0.0625,0.9375,0.00625,0.0,0.025,0.0,0.05625
+nothink_t1_g8,t4_mixed_2step,40,320,0.0,,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+nothink_t1_g8,t5_mul_3x3,40,320,0.0,,0.0,1.0,0.0,0.0,0.0,0.0,0.0

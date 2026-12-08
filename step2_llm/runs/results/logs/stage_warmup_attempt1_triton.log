@@ -1,0 +1,87 @@
+Thu Dec  3 00:00:31 EST 2026
+== make_warmup
+generated 64/1000
+generated 128/1000
+generated 192/1000
+generated 256/1000
+generated 320/1000
+generated 384/1000
+generated 448/1000
+generated 512/1000
+generated 576/1000
+generated 640/1000
+generated 704/1000
+generated 768/1000
+generated 832/1000
+generated 896/1000
+generated 960/1000
+generated 1000/1000
+tier             base greedy: correct/wrong/malformed/abstain -> kept  abstain-targets
+t1_add_sub_2d     147/  51/   2/   0            ->  198    99
+t2_mul_2x1_add3    58/ 123/  19/   0            ->  181    90
+t3_mul_2x2        120/  80/   0/   0            ->  200   100
+t4_mixed_2step     22/ 123/  55/   0            ->  145    72
+t5_mul_3x3          2/  26/ 172/   0            ->   28    14
+wrote 752 rows to ~\Downloads\grpo-step2b\step2_llm\runs\data\warmup_sft.jsonl
+Thu Dec  3 00:01:22 EST 2026
+== sft_warmup
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+~\Downloads\grpo-step2b\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in ~\.cache\huggingface\hub\kernels--kernels-community--liger-kernels. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Traceback (most recent call last):
+  File "~\Downloads\grpo-step2b\step2_llm\runs\sft_warmup.py", line 81, in <module>
+    main()
+  File "~\Downloads\grpo-step2b\step2_llm\runs\sft_warmup.py", line 39, in main
+    model.train()
+  File "~\Downloads\grpo-step2b\.venv\Lib\site-packages\transformers\modeling_utils.py", line 5099, in train
+    self.kernels_mode = Mode.INFERENCE if not mode else Mode.TRAINING
+    ^^^^^^^^^^^^^^^^^
+  File "~\Downloads\grpo-step2b\.venv\Lib\site-packages\torch\nn\modules\module.py", line 2079, in __setattr__
+    super().__setattr__(name, value)
+  File "~\Downloads\grpo-step2b\.venv\Lib\site-packages\transformers\modeling_utils.py", line 4854, in kernels_mode
+    self.set_use_kernels(value is not None, mode=value)
+  File "~\Downloads\grpo-step2b\.venv\Lib\site-packages\transformers\modeling_utils.py", line 3921, in set_use_kernels
+    kernelize(self, device_map=device_map)
+  File "~\Downloads\grpo-step2b\.venv\Lib\site-packages\transformers\utils\generic.py", line 341, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "~\Downloads\grpo-step2b\.venv\Lib\site-packages\transformers\integrations\hub_kernels.py", line 521, in kernelize
+    _kernels_kernelize(model, device=used_device, mode=used_mode, use_fallback=KernelizeFallback.ALL)
+  File "~\Downloads\grpo-step2b\.venv\Lib\site-packages\kernels\_internals\layer\kernelize.py", line 291, in kernelize
+    kernelize_layer(
+  File "~\Downloads\grpo-step2b\.venv\Lib\site-packages\kernels\_internals\layer\layer.py", line 690, in kernelize_layer
+    layer = _get_layer_memoize(repo, module_class)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\Downloads\grpo-step2b\.venv\Lib\site-packages\kernels\_internals\layer\layer.py", line 822, in _get_layer_memoize
+    layer = repo.load()
+            ^^^^^^^^^^^
+  File "~\Downloads\grpo-step2b\.venv\Lib\site-packages\kernels\_internals\layer\layer.py", line 148, in load
+    kernel = get_kernel(
+             ^^^^^^^^^^^
+  File "~\Downloads\grpo-step2b\.venv\Lib\site-packages\kernels\_internals\load.py", line 194, in get_kernel
+    return get_kernel_with_resolver(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\Downloads\grpo-step2b\.venv\Lib\site-packages\kernels\_internals\load.py", line 123, in get_kernel_with_resolver
+    return tree_only_local.load()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "~\Downloads\grpo-step2b\.venv\Lib\site-packages\kernels\_internals\deps.py", line 69, in load
+    return _import_from_path(self.location.variant_path, repo_info=repo_info, deps=deps)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\Downloads\grpo-step2b\.venv\Lib\site-packages\kernels\_internals\importer.py", line 141, in _import_from_path
+    module = _import_from_path_uncached(variant_path, metadata, deps, repo_info)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\Downloads\grpo-step2b\.venv\Lib\site-packages\kernels\_internals\importer.py", line 243, in _import_from_path_uncached
+    spec.loader.exec_module(module)  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "~\.cache\huggingface\hub\kernels--kernels-community--liger-kernels\snapshots\2f438996e49be98739e35ed96eb6553683490ee9\build\torch-cuda\__init__.py", line 1, in <module>
+    from . import layers
+  File "~\.cache\huggingface\hub\kernels--kernels-community--liger-kernels\snapshots\2f438996e49be98739e35ed96eb6553683490ee9\build\torch-cuda\layers.py", line 8, in <module>
+    from .fused_linear_cross_entropy import LigerFusedLinearCrossEntropyFunction
+  File "~\.cache\huggingface\hub\kernels--kernels-community--liger-kernels\snapshots\2f438996e49be98739e35ed96eb6553683490ee9\build\torch-cuda\fused_linear_cross_entropy.py", line 2, in <module>
+    import triton
+ModuleNotFoundError: No module named 'triton'
+while importing kernel 'liger-kernels', variant 'torch-cuda' (kernels-community/liger-kernels, revision: 2f438996e49be98739e35ed96eb6553683490ee9)

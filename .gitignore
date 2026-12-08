@@ -9,6 +9,7 @@ step1_toy/phase_diagram.pdf
 outputs/
 checkpoints/
 wandb/
-runs/
+runs_out/
+step2_llm/runs/data/
 *.safetensors
 *.bin

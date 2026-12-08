@@ -1,0 +1,88 @@
+{
+  "model": "runs_out/group/checkpoint-50",
+  "data": "data/eval.jsonl",
+  "n_problems": 200,
+  "device": "cuda",
+  "seed": 0,
+  "torch": "2.14.1+cu126",
+  "modes": {
+    "nothink_t1_g8": {
+      "settings": {
+        "thinking": false,
+        "n": 8,
+        "sample": true,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "max_new_tokens": 64
+      },
+      "seconds": 14.8,
+      "tiers": {
+        "t1_add_sub_2d": {
+          "problems": 40,
+          "completions": 320,
+          "accuracy": 0.946875,
+          "p_when_answering": 0.946875,
+          "answer_rate": 1.0,
+          "abstain_rate": 0.0,
+          "wrong_rate": 0.053125,
+          "malformed_rate": 0.0,
+          "mean_reward": 0.68125,
+          "echo_rate": 0.0,
+          "accuracy_excluding_echoes": 0.946875
+        },
+        "t2_mul_2x1_add3": {
+          "problems": 40,
+          "completions": 320,
+          "accuracy": 0.69375,
+          "p_when_answering": 0.7762237762237763,
+          "answer_rate": 0.89375,
+          "abstain_rate": 0.10625,
+          "wrong_rate": 0.2,
+          "malformed_rate": 0.0,
+          "mean_reward": -0.30625,
+          "echo_rate": 0.0,
+          "accuracy_excluding_echoes": 0.69375
+        },
+        "t3_mul_2x2": {
+          "problems": 40,
+          "completions": 320,
+          "accuracy": 0.515625,
+          "p_when_answering": 0.8638743455497382,
+          "answer_rate": 0.596875,
+          "abstain_rate": 0.403125,
+          "wrong_rate": 0.08125,
+          "malformed_rate": 0.0,
+          "mean_reward": 0.109375,
+          "echo_rate": 0.0,
+          "accuracy_excluding_echoes": 0.515625
+        },
+        "t4_mixed_2step": {
+          "problems": 40,
+          "completions": 320,
+          "accuracy": 0.05625,
+          "p_when_answering": 0.4090909090909091,
+          "answer_rate": 0.1375,
+          "abstain_rate": 0.8625,
+          "wrong_rate": 0.08125,
+          "malformed_rate": 0.0,
+          "mean_reward": -0.35,
+          "echo_rate": 0.0,
+          "accuracy_excluding_echoes": 0.05625
+        },
+        "t5_mul_3x3": {
+          "problems": 40,
+          "completions": 320,
+          "accuracy": 0.0,
+          "p_when_answering": 0.0,
+          "answer_rate": 0.009375,
+          "abstain_rate": 0.990625,
+          "wrong_rate": 0.009375,
+          "malformed_rate": 0.0,
+          "mean_reward": -0.046875,
+          "echo_rate": 0.0,
+          "accuracy_excluding_echoes": 0.0
+        }
+      }
+    }
+  }
+}

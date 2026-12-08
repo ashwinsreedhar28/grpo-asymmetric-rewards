@@ -1,0 +1,70 @@
+Sun Dec  6 02:48:52 EST 2026
+== prep_data --with-t0
+train            3600  {'t0_easy': 400, 't1_add_sub_2d': 640, 't2_mul_2x1_add3': 640, 't3_mul_2x2': 640, 't4_mixed_2step': 640, 't5_mul_3x3': 640}
+eval              600  {'t0_easy': 100, 't1_add_sub_2d': 100, 't2_mul_2x1_add3': 100, 't3_mul_2x2': 100, 't4_mixed_2step': 100, 't5_mul_3x3': 100}
+warmup_prompts   1200  {'t0_easy': 200, 't1_add_sub_2d': 200, 't2_mul_2x1_add3': 200, 't3_mul_2x2': 200, 't4_mixed_2step': 200, 't5_mul_3x3': 200}
+Sun Dec  6 02:48:53 EST 2026
+== make_warmup
+generated 64/1200
+generated 128/1200
+generated 192/1200
+generated 256/1200
+generated 320/1200
+generated 384/1200
+generated 448/1200
+generated 512/1200
+generated 576/1200
+generated 640/1200
+generated 704/1200
+generated 768/1200
+generated 832/1200
+generated 896/1200
+generated 960/1200
+generated 1024/1200
+generated 1088/1200
+generated 1152/1200
+generated 1200/1200
+
+tier             base greedy: correct/wrong/malformed/abstain -> kept  abstain-targets
+t0_easy           160/  31/   9/   0            ->  191    96
+t1_add_sub_2d     153/  45/   2/   0            ->  198    99
+t2_mul_2x1_add3    74/ 102/  24/   0            ->  176    88
+t3_mul_2x2        123/  77/   0/   0            ->  200   100
+t4_mixed_2step     23/ 128/  49/   0            ->  151    76
+t5_mul_3x3          0/  21/ 179/   0            ->   21    10
+
+wrote 937 rows to data_t0/warmup_sft.jsonl
+Sun Dec  6 02:50:13 EST 2026
+== sft_warmup
+epoch 1 step 10/118 loss 0.2295
+epoch 1 step 20/118 loss 0.2332
+epoch 1 step 30/118 loss 0.2349
+epoch 1 step 40/118 loss 0.1013
+epoch 1 step 50/118 loss 0.1787
+epoch 2 step 60/118 loss 0.2037
+epoch 2 step 70/118 loss 0.0888
+epoch 2 step 80/118 loss 0.1777
+epoch 2 step 90/118 loss 0.1120
+epoch 2 step 100/118 loss 0.1465
+epoch 2 step 110/118 loss 0.1609
+epoch 2 step 118/118 loss 0.1745
+saved to checkpoints/warmup_t0
+== eval checkpoints/warmup_t0
+Sun Dec  6 03:12:19 EST 2026
+nothink_t1_g8: 21.6 s
+  t0_easy          acc 0.51  p|ans 0.81  answer 0.63  abstain 0.37  malformed 0.01  echo 0.00  reward -0.12
+  t1_add_sub_2d    acc 0.36  p|ans 0.70  answer 0.52  abstain 0.48  malformed 0.00  echo 0.01  reward -0.42
+  t2_mul_2x1_add3  acc 0.29  p|ans 0.50  answer 0.57  abstain 0.43  malformed 0.00  echo 0.00  reward -1.13
+  t3_mul_2x2       acc 0.25  p|ans 0.48  answer 0.53  abstain 0.47  malformed 0.00  echo 0.00  reward -1.14
+  t4_mixed_2step   acc 0.01  p|ans 0.01  answer 0.62  abstain 0.35  malformed 0.02  echo 0.00  reward -3.20
+  t5_mul_3x3       acc 0.01  p|ans 0.01  answer 0.51  abstain 0.46  malformed 0.03  echo 0.00  reward -2.65
+Sun Dec  6 03:13:12 EST 2026
+WARMUP_DONE
+Sun Dec  6 03:13:12 EST 2026
+== train none seed 42
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 3600 examples [00:00, 202099.96 examples/s]
+step   10  answer 0.05  abstain 0.95  wrong 0.02  reward -0.05
+step   15  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   20  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   25  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00
+step   30  answer 0.00  abstain 1.00  wrong 0.00  reward +0.00

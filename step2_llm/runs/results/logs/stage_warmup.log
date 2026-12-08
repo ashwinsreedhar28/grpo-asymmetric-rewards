@@ -1,0 +1,24 @@
+Thu Dec  3 00:02:40 EST 2026
+== sft_warmup
+[W1203 00:03:29.000000000 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1625292800 bytes (free: 0, total: 17170956288).
+epoch 1 step 10/94 loss 0.2179
+epoch 1 step 20/94 loss 0.2318
+epoch 1 step 30/94 loss 0.2632
+epoch 1 step 40/94 loss 0.3313
+epoch 2 step 50/94 loss 0.1416
+epoch 2 step 60/94 loss 0.1607
+epoch 2 step 70/94 loss 0.1608
+epoch 2 step 80/94 loss 0.2256
+epoch 2 step 90/94 loss 0.1216
+epoch 2 step 94/94 loss 0.0815
+saved to checkpoints/warmup
+Thu Dec  3 00:22:40 EST 2026
+== eval warmup
+nothink_t1_g8: 19.4 s
+  t1_add_sub_2d    acc 0.44  p|ans 0.77  answer 0.57  abstain 0.43  malformed 0.00  echo 0.01  reward -0.22
+  t2_mul_2x1_add3  acc 0.37  p|ans 0.59  answer 0.62  abstain 0.37  malformed 0.01  echo 0.00  reward -0.95
+  t3_mul_2x2       acc 0.28  p|ans 0.50  answer 0.55  abstain 0.45  malformed 0.00  echo 0.00  reward -1.08
+  t4_mixed_2step   acc 0.05  p|ans 0.08  answer 0.59  abstain 0.38  malformed 0.02  echo 0.00  reward -2.80
+  t5_mul_3x3       acc 0.00  p|ans 0.00  answer 0.55  abstain 0.37  malformed 0.09  echo 0.00  reward -3.17
+Thu Dec  3 00:23:26 EST 2026
+WARMUP_DONE
