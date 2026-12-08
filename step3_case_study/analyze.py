@@ -205,7 +205,7 @@ ax.text(0.84, -0.55, "raw:\ncutoff\n0.80", color=BLUE, fontsize=8)
 ax.set_xlabel("Clean share of training prompts")
 ax.set_ylabel("Net push on approving\n(fraction of gross; + = approve more)")
 ax.set_ylim(-1.05, 1.05)
-ax.set_title("Where the gate drifts", loc="left")
+ax.set_title("(a) Where the gate drifts", loc="left")
 
 ax = axs[1]
 cats = [-5.0, -1.2, -0.5, 1.0, 1.5]
@@ -227,7 +227,7 @@ ax.set_ylabel("Advantage TRL assigned")
 ax.set_xlabel("Reward of a completion TRL printed during training")
 ax.legend(loc="upper left", bbox_to_anchor=(0.6, 0.4), fontsize=7.5)
 ax.text(4.55, -2.35, "dashed: the 7 values a two-level\ngroup of 8 can produce", color=ORANGE, fontsize=7, ha="right")
-ax.set_title("The −5 never sets the scale", loc="left")
+ax.set_title("(b) The −5 never sets the scale", loc="left")
 fig.savefig(FIG / "fig_gate_theory.png", dpi=200)
 print("wrote", *(p.name for p in sorted(FIG.glob("*.png"))))
 json.dump({"ladder_G8": ladder, "c_train": C_TRAIN, "c_train_v6": C_TRAIN_V6}, open(DATA / "constants.json", "w"))
