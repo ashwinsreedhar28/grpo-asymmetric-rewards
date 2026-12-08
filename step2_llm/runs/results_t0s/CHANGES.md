@@ -114,5 +114,19 @@ Unchanged: penalty 5, all other tiers and the prompt, `train_grpo.py`, the eval,
   T0 1.00 answered (accuracy 1.00), T1 1.00 (0.94), T2 1.00 (0.61), T3 1.00 (0.61), T4 0.97 (0.07), T5 0.93 (0.00).
   The answering tendency spreads to tiers never trained on, including ones where answering loses badly: the same
   cross-tier sharing as the collapse, in the other direction. Files: `results_t0s/followups/none_t0only_s42/`.
-- **Follow-up A2 `none` T0 + T5 (equal shares), in progress** (11 of 100 steps at commit time): training-batch
+- **Follow-up A2 `none` T0 + T5 (equal shares), first 11 steps** (superseded by the entry below) (11 of 100 steps at commit time): training-batch
   answer rates steps 1-5: T0 0.52, T5 0.39 / steps 6-10: T0 0.12, T5 0.03 / steps 11-20: T0 0.1, T5 0.0. `results_t0s/followups/none_t0t5_s42_partial/step_metrics.jsonl` (to be replaced by the full run).
+- **Dec 7, follow-up A2 `none` T0 + T5 (100 steps) done: collapses, then recovers.** Training-batch T0 answer rate by
+  20-step block: 0.19, 0.84, 1.00, 1.00, 1.00 (0.10 in steps 11-20, T5 at 0 from step ~11). Eval at step 100: T0 1.00
+  (accuracy 1.00), T1 1.00 (0.91), T2 0.91 (0.68), T3 0.05, T4 0.02, T5 0.00. Reading: the all-penalty tier drags T0
+  down at first (interference), but once T5 is abstained on entirely its groups give zero advantage and stop pushing;
+  T0's pull then wins and spreads again (T1, and T2 below break-even). Compare A1 (T0 only: never dips) and the
+  main run's `none` seeds (42 stays collapsed with all six tiers, 43 recovers late): with several tiers still giving
+  mixed groups with -5 answers, the push toward abstaining lasts longer.
+- **Dec 8, follow-up B `none` all tiers, penalty 2 (200 steps) done: no collapse.** Training T0 answer rate 0.44 in
+  steps 1-20, then 0.92 and 1.00 from step 41. Eval at step 200: T0 1.00 (1.00), T1 1.00 (1.00), T2 0.49 (0.94), T3
+  0.29 (0.80), T4 0.01, T5 0.00, i.e. the break-even policy for penalty 2 (break-even 2/3). With a milder penalty the
+  wrong-answer push is smaller (-2 instead of -5) and `none` does not collapse.
+- Files: `results_t0s/followups/<run>/` (step metrics, TRL log, config, eval per checkpoint), `eval_by_step.csv` and
+  `train_by_step.csv` there, `logs/run_ablations.log`.
+
