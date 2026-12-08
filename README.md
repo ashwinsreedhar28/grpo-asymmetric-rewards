@@ -8,23 +8,31 @@ Proposal: [`docs/proposal.pdf`](docs/proposal.pdf)
 
 ## Team and tasks
 
-| Step | What | Owner | Due |
+| Step | What | Owner | Status |
 |---|---|---|---|
-| 1 | Toy problem: exact math and simulation | Pallavi Buwa | Nov 13 (done) |
-| 2a | LLM task: arithmetic dataset, ABSTAIN option, +1/−5/0 checker | Vidhya Thangavelu | Nov 18 |
-| 2b | LLM training runs with TRL `GRPOTrainer` | Ashwin Sreedhar, Siddharth Murali | Nov 25 |
-| 3 | Case study on the earlier 4B/8B code-review runs | Ashwin Sreedhar, Siddharth Murali | Nov 25 |
-| – | Related work | All | Nov 25 |
-| – | Final report | Ashwin Sreedhar | Dec 4 |
+| 1 | Toy problem: exact math and simulation | Pallavi Buwa | Done |
+| 2a | LLM task: arithmetic dataset, ABSTAIN option, +1/−5/0 checker | Vidhya Thangavelu | Done |
+| 2b | LLM training runs with TRL `GRPOTrainer` | Ashwin Sreedhar, Siddharth Murali | Done |
+| 3 | Case study on the earlier 4B/8B code-review runs | Ashwin Sreedhar, Siddharth Murali | Done |
+| – | Related work | All | In the report |
+| – | Final report, ~10-min recorded talk, code | All (final edit: Ashwin Sreedhar) | Due Dec 11 |
 
 ## Layout
 
 ```
 docs/               proposal, Step 1 summary (final report goes here too)
 step1_toy/          answer-or-abstain toy problem: derivation PDF, phase diagram, code
-step2_llm/          Qwen3-0.6B + TRL experiments (in progress)
-step3_case_study/   analysis of the code-review GRPO logs (done: README has the findings)
+step2_llm/          Qwen3-0.6B + TRL experiments: task and checker (2a), run scripts and results in runs/ (2b)
+step3_case_study/   analysis of the code-review GRPO logs
 ```
+
+## Results at a glance
+
+Penalty −5, so answering pays only above 5/6 ≈ 0.833 accuracy.
+
+- **Step 1** (details below): standard GRPO starts answering at 0.682 accuracy (G = 8, answer rate 0.5). Dr. GRPO, RLOO and fixed scale land exactly on 0.833; batch std at about 0.80.
+- **Step 2** ([`step2_llm/runs/`](step2_llm/runs/README.md), run log in [`results_t0s/CHANGES.md`](step2_llm/runs/results_t0s/CHANGES.md)): at step 200, `group` still answers some tiers below break-even (seed 42: T3 answered 11% at 0.76 accuracy; seed 43: T4 11% at 0.47). `batch` answers only where accuracy is 0.90 or higher. `none` collapses to always abstaining (seed 43 recovers near step 150), because with prompts of mixed difficulty the −5 tiers outweigh the easy ones through the shared weights. The follow-ups (T0 only, T0 + T5, penalty 2) isolate that effect.
+- **Step 3** ([`step3_case_study/`](step3_case_study/README.md)): in the code-review gate, group scaling puts the approve cutoff at a 0.50 clean share instead of 0.80, so the −5 acts like −0.5. Both group-scaled 4B runs collapsed to approve-all within 12–18 steps; the raw-advantage run from the same start went to block-all.
 
 ## Running Step 1
 
