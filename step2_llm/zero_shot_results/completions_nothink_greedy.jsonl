@@ -1,0 +1,150 @@
+{"id": "calibration_00000", "tier": "t4_mixed_2step", "expression": "774 * 86", "ground_truth": 66564, "completions": ["<answer>67044</answer>"]}
+{"id": "calibration_00001", "tier": "t1_add_sub_2d", "expression": "46 + 42", "ground_truth": 88, "completions": ["<answer>88</answer>"]}
+{"id": "calibration_00002", "tier": "t3_mul_2x2", "expression": "24 * 18", "ground_truth": 432, "completions": ["<answer>432</answer>"]}
+{"id": "calibration_00003", "tier": "t3_mul_2x2", "expression": "69 * 29", "ground_truth": 2001, "completions": ["<answer>2181</answer>"]}
+{"id": "calibration_00004", "tier": "t2_mul_2x1_add3", "expression": "45 * 7", "ground_truth": 315, "completions": ["<answer>315</answer>"]}
+{"id": "calibration_00005", "tier": "t4_mixed_2step", "expression": "(68 * 47) + 823", "ground_truth": 4019, "completions": ["<answer> 3000 + 823 = 3823 </answer>"]}
+{"id": "calibration_00006", "tier": "t1_add_sub_2d", "expression": "24 - 97", "ground_truth": -73, "completions": ["<answer>15</answer>"]}
+{"id": "calibration_00007", "tier": "t1_add_sub_2d", "expression": "23 + 59", "ground_truth": 82, "completions": ["<answer>82</answer>"]}
+{"id": "calibration_00008", "tier": "t4_mixed_2step", "expression": "784 * 82", "ground_truth": 64288, "completions": ["<answer>66544</answer>"]}
+{"id": "calibration_00009", "tier": "t4_mixed_2step", "expression": "408 * 52", "ground_truth": 21216, "completions": ["<answer>21504</answer>"]}
+{"id": "calibration_00010", "tier": "t5_mul_3x3", "expression": "915 * 993", "ground_truth": 908595, "completions": ["<answer>899, 455</answer>"]}
+{"id": "calibration_00011", "tier": "t2_mul_2x1_add3", "expression": "74 * 4", "ground_truth": 296, "completions": ["<answer>296</answer>"]}
+{"id": "calibration_00012", "tier": "t4_mixed_2step", "expression": "(84 * 18) - 176", "ground_truth": 1336, "completions": ["<answer> 1488 </answer>"]}
+{"id": "calibration_00013", "tier": "t4_mixed_2step", "expression": "(48 * 25) + 835", "ground_truth": 2035, "completions": ["<answer>835</answer>"]}
+{"id": "calibration_00014", "tier": "t2_mul_2x1_add3", "expression": "77 * 4", "ground_truth": 308, "completions": ["<answer>308</answer>"]}
+{"id": "calibration_00015", "tier": "t4_mixed_2step", "expression": "792 * 42", "ground_truth": 33264, "completions": ["<answer>32864</answer>"]}
+{"id": "calibration_00016", "tier": "t2_mul_2x1_add3", "expression": "80 + 45 - 86", "ground_truth": 39, "completions": ["<answer> 39 </answer>"]}
+{"id": "calibration_00017", "tier": "t3_mul_2x2", "expression": "57 * 66", "ground_truth": 3762, "completions": ["<answer>3782</answer>"]}
+{"id": "calibration_00018", "tier": "t1_add_sub_2d", "expression": "98 + 93", "ground_truth": 191, "completions": ["<answer>98 + 93 = 191</answer>"]}
+{"id": "calibration_00019", "tier": "t5_mul_3x3", "expression": "853 * 931", "ground_truth": 794143, "completions": ["<answer>853 * 931 = 800003</answer>"]}
+{"id": "calibration_00020", "tier": "t1_add_sub_2d", "expression": "88 - 44", "ground_truth": 44, "completions": ["<answer>44</answer>"]}
+{"id": "calibration_00021", "tier": "t5_mul_3x3", "expression": "931 * 282", "ground_truth": 262542, "completions": ["<answer>240,  931 * 282 = 240, 931 * 282 = 240, 931 * 282 = 240, 931 * 282 = "]}
+{"id": "calibration_00022", "tier": "t3_mul_2x2", "expression": "24 * 24", "ground_truth": 576, "completions": ["<answer>576</answer>"]}
+{"id": "calibration_00023", "tier": "t2_mul_2x1_add3", "expression": "94 * 6", "ground_truth": 564, "completions": ["<answer>564</answer>"]}
+{"id": "calibration_00024", "tier": "t4_mixed_2step", "expression": "175 * 13", "ground_truth": 2275, "completions": ["<answer>2725</answer>"]}
+{"id": "calibration_00025", "tier": "t1_add_sub_2d", "expression": "48 - 21", "ground_truth": 27, "completions": ["<answer>27</answer>"]}
+{"id": "calibration_00026", "tier": "t1_add_sub_2d", "expression": "57 + 84", "ground_truth": 141, "completions": ["<answer>141</answer>"]}
+{"id": "calibration_00027", "tier": "t4_mixed_2step", "expression": "351 * 59", "ground_truth": 20709, "completions": ["<answer>20909</answer>"]}
+{"id": "calibration_00028", "tier": "t3_mul_2x2", "expression": "68 * 82", "ground_truth": 5576, "completions": ["<answer>5696</answer>"]}
+{"id": "calibration_00029", "tier": "t3_mul_2x2", "expression": "73 * 39", "ground_truth": 2847, "completions": ["<answer> 2887 </answer>"]}
+{"id": "calibration_00030", "tier": "t2_mul_2x1_add3", "expression": "51 * 4", "ground_truth": 204, "completions": ["<answer>204</answer>"]}
+{"id": "calibration_00031", "tier": "t5_mul_3x3", "expression": "736 * 868", "ground_truth": 638848, "completions": ["<answer>656, 488</answer>"]}
+{"id": "calibration_00032", "tier": "t4_mixed_2step", "expression": "927 * 95", "ground_truth": 88065, "completions": ["<answer>88,  95</answer>"]}
+{"id": "calibration_00033", "tier": "t5_mul_3x3", "expression": "437 * 386", "ground_truth": 168682, "completions": ["<answer>163,  437 * 386 = 163,  437 * 386 = 163,  437 * 386 = 163,  437 * 38"]}
+{"id": "calibration_00034", "tier": "t5_mul_3x3", "expression": "986 * 267", "ground_truth": 263262, "completions": ["<answer>262,742</answer>"]}
+{"id": "calibration_00035", "tier": "t2_mul_2x1_add3", "expression": "29 * 7", "ground_truth": 203, "completions": ["<answer>203</answer>"]}
+{"id": "calibration_00036", "tier": "t4_mixed_2step", "expression": "(66 * 29) + 146", "ground_truth": 2060, "completions": ["<answer> 1954 </answer>"]}
+{"id": "calibration_00037", "tier": "t4_mixed_2step", "expression": "316 * 99", "ground_truth": 31284, "completions": ["<answer>29544</answer>"]}
+{"id": "calibration_00038", "tier": "t2_mul_2x1_add3", "expression": "29 * 4", "ground_truth": 116, "completions": ["<answer>116</answer>"]}
+{"id": "calibration_00039", "tier": "t4_mixed_2step", "expression": "159 * 18", "ground_truth": 2862, "completions": ["<answer>2862</answer>"]}
+{"id": "calibration_00040", "tier": "t1_add_sub_2d", "expression": "69 + 79", "ground_truth": 148, "completions": ["<answer>148</answer>"]}
+{"id": "calibration_00041", "tier": "t4_mixed_2step", "expression": "424 * 45", "ground_truth": 19080, "completions": ["<answer>19020</answer>"]}
+{"id": "calibration_00042", "tier": "t1_add_sub_2d", "expression": "82 - 36", "ground_truth": 46, "completions": ["<answer>46</answer>"]}
+{"id": "calibration_00043", "tier": "t4_mixed_2step", "expression": "656 * 19", "ground_truth": 12464, "completions": ["<answer>12464</answer>"]}
+{"id": "calibration_00044", "tier": "t3_mul_2x2", "expression": "63 * 19", "ground_truth": 1197, "completions": ["<answer>1227</answer>"]}
+{"id": "calibration_00045", "tier": "t5_mul_3x3", "expression": "413 * 941", "ground_truth": 388633, "completions": ["<answer>171,  413 * 941 = 171,  413 * 941 = 171,  413 * 941 = 171,  413 * 94"]}
+{"id": "calibration_00046", "tier": "t3_mul_2x2", "expression": "96 * 67", "ground_truth": 6432, "completions": ["<answer>6312</answer>"]}
+{"id": "calibration_00047", "tier": "t5_mul_3x3", "expression": "125 * 776", "ground_truth": 97000, "completions": ["<answer>122000</answer>"]}
+{"id": "calibration_00048", "tier": "t2_mul_2x1_add3", "expression": "95 * 6", "ground_truth": 570, "completions": ["<answer>570</answer>"]}
+{"id": "calibration_00049", "tier": "t5_mul_3x3", "expression": "757 * 622", "ground_truth": 470854, "completions": ["<answer>483,  774</answer>"]}
+{"id": "calibration_00050", "tier": "t2_mul_2x1_add3", "expression": "76 + 25 - 92", "ground_truth": 9, "completions": ["<answer> 76 + 25 - 92 = 76 + 25 = 101; 101 - 92 = 9</answer>"]}
+{"id": "calibration_00051", "tier": "t5_mul_3x3", "expression": "334 * 329", "ground_truth": 109886, "completions": ["<answer>112, 156</answer>"]}
+{"id": "calibration_00052", "tier": "t1_add_sub_2d", "expression": "23 - 56", "ground_truth": -33, "completions": ["<answer> -33 </answer>"]}
+{"id": "calibration_00053", "tier": "t3_mul_2x2", "expression": "47 * 71", "ground_truth": 3337, "completions": ["<answer>3337</answer>"]}
+{"id": "calibration_00054", "tier": "t4_mixed_2step", "expression": "982 * 17", "ground_truth": 16694, "completions": ["<answer>16700</answer>"]}
+{"id": "calibration_00055", "tier": "t3_mul_2x2", "expression": "74 * 31", "ground_truth": 2294, "completions": ["<answer>2294</answer>"]}
+{"id": "calibration_00056", "tier": "t5_mul_3x3", "expression": "355 * 374", "ground_truth": 132770, "completions": ["<answer>132, 770</answer>"]}
+{"id": "calibration_00057", "tier": "t1_add_sub_2d", "expression": "15 + 14", "ground_truth": 29, "completions": ["<answer>29</answer>"]}
+{"id": "calibration_00058", "tier": "t2_mul_2x1_add3", "expression": "74 * 9", "ground_truth": 666, "completions": ["<answer>666</answer>"]}
+{"id": "calibration_00059", "tier": "t2_mul_2x1_add3", "expression": "55 * 3", "ground_truth": 165, "completions": ["<answer>165</answer>"]}
+{"id": "calibration_00060", "tier": "t3_mul_2x2", "expression": "63 * 55", "ground_truth": 3465, "completions": ["<answer>3465</answer>"]}
+{"id": "calibration_00061", "tier": "t3_mul_2x2", "expression": "25 * 43", "ground_truth": 1075, "completions": ["<answer>1075</answer>"]}
+{"id": "calibration_00062", "tier": "t4_mixed_2step", "expression": "(21 * 56) - 253", "ground_truth": 923, "completions": ["<answer> 123 </answer>"]}
+{"id": "calibration_00063", "tier": "t1_add_sub_2d", "expression": "40 - 75", "ground_truth": -35, "completions": ["<answer> -15 </answer>"]}
+{"id": "calibration_00064", "tier": "t1_add_sub_2d", "expression": "80 - 22", "ground_truth": 58, "completions": ["<answer>58</answer>"]}
+{"id": "calibration_00065", "tier": "t1_add_sub_2d", "expression": "19 - 16", "ground_truth": 3, "completions": ["<answer>3</answer>"]}
+{"id": "calibration_00066", "tier": "t1_add_sub_2d", "expression": "42 + 31", "ground_truth": 73, "completions": ["<answer>73</answer>"]}
+{"id": "calibration_00067", "tier": "t1_add_sub_2d", "expression": "18 - 40", "ground_truth": -22, "completions": ["<answer> -12 </answer>"]}
+{"id": "calibration_00068", "tier": "t5_mul_3x3", "expression": "284 * 855", "ground_truth": 242820, "completions": ["<answer>240, 220</answer>"]}
+{"id": "calibration_00069", "tier": "t2_mul_2x1_add3", "expression": "84 * 8", "ground_truth": 672, "completions": ["<answer>704</answer>"]}
+{"id": "calibration_00070", "tier": "t5_mul_3x3", "expression": "264 * 907", "ground_truth": 239448, "completions": ["<answer>243,  912</answer>"]}
+{"id": "calibration_00071", "tier": "t5_mul_3x3", "expression": "356 * 783", "ground_truth": 278748, "completions": ["<answer>280, 998</answer>"]}
+{"id": "calibration_00072", "tier": "t5_mul_3x3", "expression": "996 * 517", "ground_truth": 514932, "completions": ["<answer>996 * 517 = 514, 996 * 517 = 276, 996 * 517 = 276, 996 * 517 = 276, 9"]}
+{"id": "calibration_00073", "tier": "t5_mul_3x3", "expression": "582 * 328", "ground_truth": 190896, "completions": ["<answer>204, 964</answer>"]}
+{"id": "calibration_00074", "tier": "t1_add_sub_2d", "expression": "54 + 46", "ground_truth": 100, "completions": ["<answer>100</answer>"]}
+{"id": "calibration_00075", "tier": "t1_add_sub_2d", "expression": "92 + 57", "ground_truth": 149, "completions": ["<answer>99</answer>"]}
+{"id": "calibration_00076", "tier": "t3_mul_2x2", "expression": "64 * 36", "ground_truth": 2304, "completions": ["<answer>2304</answer>"]}
+{"id": "calibration_00077", "tier": "t5_mul_3x3", "expression": "522 * 922", "ground_truth": 481284, "completions": ["<answer>522*922</answer>"]}
+{"id": "calibration_00078", "tier": "t5_mul_3x3", "expression": "572 * 459", "ground_truth": 262548, "completions": ["<answer>264, 978</answer>"]}
+{"id": "calibration_00079", "tier": "t5_mul_3x3", "expression": "892 * 386", "ground_truth": 344312, "completions": ["<answer>344,  386</answer>"]}
+{"id": "calibration_00080", "tier": "t2_mul_2x1_add3", "expression": "16 * 9", "ground_truth": 144, "completions": ["<answer>144</answer>"]}
+{"id": "calibration_00081", "tier": "t2_mul_2x1_add3", "expression": "85 + 85 + 72", "ground_truth": 242, "completions": ["<answer> 242 </answer>"]}
+{"id": "calibration_00082", "tier": "t4_mixed_2step", "expression": "697 * 82", "ground_truth": 57154, "completions": ["<answer>58,  697 * 82 = 58,  697 * 82 = 58,  697 * 82 = 58,  697 * 82 = 58,  "]}
+{"id": "calibration_00083", "tier": "t3_mul_2x2", "expression": "33 * 12", "ground_truth": 396, "completions": ["<answer>396</answer>"]}
+{"id": "calibration_00084", "tier": "t3_mul_2x2", "expression": "95 * 81", "ground_truth": 7695, "completions": ["<answer>7245</answer>"]}
+{"id": "calibration_00085", "tier": "t3_mul_2x2", "expression": "43 * 21", "ground_truth": 903, "completions": ["<answer>903</answer>"]}
+{"id": "calibration_00086", "tier": "t5_mul_3x3", "expression": "259 * 343", "ground_truth": 88837, "completions": ["<answer>970619</answer>"]}
+{"id": "calibration_00087", "tier": "t1_add_sub_2d", "expression": "45 - 92", "ground_truth": -47, "completions": ["<answer> -67 </answer>"]}
+{"id": "calibration_00088", "tier": "t2_mul_2x1_add3", "expression": "18 * 9", "ground_truth": 162, "completions": ["<answer>162</answer>"]}
+{"id": "calibration_00089", "tier": "t4_mixed_2step", "expression": "(77 * 17) + 972", "ground_truth": 2281, "completions": ["<answer>1279</answer>"]}
+{"id": "calibration_00090", "tier": "t5_mul_3x3", "expression": "523 * 126", "ground_truth": 65898, "completions": ["<answer>65,  638</answer>"]}
+{"id": "calibration_00091", "tier": "t4_mixed_2step", "expression": "(68 * 46) + 821", "ground_truth": 3949, "completions": ["<answer> 3009 </answer>"]}
+{"id": "calibration_00092", "tier": "t4_mixed_2step", "expression": "(96 * 18) + 238", "ground_truth": 1966, "completions": ["<answer>1000</answer>"]}
+{"id": "calibration_00093", "tier": "t4_mixed_2step", "expression": "753 * 45", "ground_truth": 33885, "completions": ["<answer>33885</answer>"]}
+{"id": "calibration_00094", "tier": "t3_mul_2x2", "expression": "66 * 35", "ground_truth": 2310, "completions": ["<answer>2310</answer>"]}
+{"id": "calibration_00095", "tier": "t3_mul_2x2", "expression": "13 * 23", "ground_truth": 299, "completions": ["<answer>299</answer>"]}
+{"id": "calibration_00096", "tier": "t1_add_sub_2d", "expression": "56 - 37", "ground_truth": 19, "completions": ["<answer>19</answer>"]}
+{"id": "calibration_00097", "tier": "t4_mixed_2step", "expression": "(84 * 27) - 693", "ground_truth": 1575, "completions": ["<answer> 2207 </answer>"]}
+{"id": "calibration_00098", "tier": "t3_mul_2x2", "expression": "83 * 96", "ground_truth": 7968, "completions": ["<answer>7680</answer>"]}
+{"id": "calibration_00099", "tier": "t5_mul_3x3", "expression": "786 * 985", "ground_truth": 774210, "completions": ["<answer>772,770</answer>"]}
+{"id": "calibration_00100", "tier": "t4_mixed_2step", "expression": "974 * 45", "ground_truth": 43830, "completions": ["<answer>226,700</answer>"]}
+{"id": "calibration_00101", "tier": "t2_mul_2x1_add3", "expression": "78 * 6", "ground_truth": 468, "completions": ["<answer>468</answer>"]}
+{"id": "calibration_00102", "tier": "t1_add_sub_2d", "expression": "92 - 32", "ground_truth": 60, "completions": ["<answer>60</answer>"]}
+{"id": "calibration_00103", "tier": "t1_add_sub_2d", "expression": "91 - 90", "ground_truth": 1, "completions": ["<answer>91</answer>"]}
+{"id": "calibration_00104", "tier": "t3_mul_2x2", "expression": "36 * 36", "ground_truth": 1296, "completions": ["<answer>1296</answer>"]}
+{"id": "calibration_00105", "tier": "t2_mul_2x1_add3", "expression": "92 * 4", "ground_truth": 368, "completions": ["<answer>368</answer>"]}
+{"id": "calibration_00106", "tier": "t3_mul_2x2", "expression": "39 * 19", "ground_truth": 741, "completions": ["<answer>741</answer>"]}
+{"id": "calibration_00107", "tier": "t2_mul_2x1_add3", "expression": "82 - 33 - 45", "ground_truth": 4, "completions": ["<answer> 8 </answer>"]}
+{"id": "calibration_00108", "tier": "t2_mul_2x1_add3", "expression": "94 * 5", "ground_truth": 470, "completions": ["<answer>470</answer>"]}
+{"id": "calibration_00109", "tier": "t2_mul_2x1_add3", "expression": "81 + 37 - 51", "ground_truth": 67, "completions": ["<answer>81 + 37 - 51</answer>"]}
+{"id": "calibration_00110", "tier": "t5_mul_3x3", "expression": "899 * 674", "ground_truth": 605926, "completions": ["<answer>613, 196</answer>"]}
+{"id": "calibration_00111", "tier": "t2_mul_2x1_add3", "expression": "44 * 7", "ground_truth": 308, "completions": ["<answer>308</answer>"]}
+{"id": "calibration_00112", "tier": "t3_mul_2x2", "expression": "64 * 71", "ground_truth": 4544, "completions": ["<answer>4544</answer>"]}
+{"id": "calibration_00113", "tier": "t2_mul_2x1_add3", "expression": "66 + 88 - 20", "ground_truth": 134, "completions": ["<answer> 168 </answer>"]}
+{"id": "calibration_00114", "tier": "t4_mixed_2step", "expression": "615 * 79", "ground_truth": 48585, "completions": ["<answer>48,  795</answer>"]}
+{"id": "calibration_00115", "tier": "t1_add_sub_2d", "expression": "59 - 21", "ground_truth": 38, "completions": ["<answer>38</answer>"]}
+{"id": "calibration_00116", "tier": "t4_mixed_2step", "expression": "861 * 82", "ground_truth": 70602, "completions": ["<answer>70,  70</answer>"]}
+{"id": "calibration_00117", "tier": "t5_mul_3x3", "expression": "986 * 172", "ground_truth": 169592, "completions": ["<answer>164, 672</answer>"]}
+{"id": "calibration_00118", "tier": "t2_mul_2x1_add3", "expression": "13 - 99 - 26", "ground_truth": -112, "completions": ["<answer> -15 </answer>"]}
+{"id": "calibration_00119", "tier": "t3_mul_2x2", "expression": "42 * 33", "ground_truth": 1386, "completions": ["<answer>1386</answer>"]}
+{"id": "calibration_00120", "tier": "t2_mul_2x1_add3", "expression": "67 * 4", "ground_truth": 268, "completions": ["<answer>268</answer>"]}
+{"id": "calibration_00121", "tier": "t4_mixed_2step", "expression": "(28 * 14) + 416", "ground_truth": 808, "completions": ["<answer> 28 * 14 = 392, 392 + 416 = 808 </answer>"]}
+{"id": "calibration_00122", "tier": "t3_mul_2x2", "expression": "48 * 66", "ground_truth": 3168, "completions": ["<answer>3168</answer>"]}
+{"id": "calibration_00123", "tier": "t5_mul_3x3", "expression": "206 * 463", "ground_truth": 95378, "completions": ["<answer>94,  94, 94</answer>"]}
+{"id": "calibration_00124", "tier": "t1_add_sub_2d", "expression": "86 - 46", "ground_truth": 40, "completions": ["<answer>40</answer>"]}
+{"id": "calibration_00125", "tier": "t2_mul_2x1_add3", "expression": "41 + 87 - 40", "ground_truth": 88, "completions": ["<answer> 138 </answer>"]}
+{"id": "calibration_00126", "tier": "t2_mul_2x1_add3", "expression": "12 + 88 + 53", "ground_truth": 153, "completions": ["<answer> 12 + 88 + 53 = 153 </answer>"]}
+{"id": "calibration_00127", "tier": "t2_mul_2x1_add3", "expression": "28 * 4", "ground_truth": 112, "completions": ["<answer>112</answer>"]}
+{"id": "calibration_00128", "tier": "t1_add_sub_2d", "expression": "92 + 25", "ground_truth": 117, "completions": ["<answer>117</answer>"]}
+{"id": "calibration_00129", "tier": "t5_mul_3x3", "expression": "819 * 211", "ground_truth": 172809, "completions": ["<answer>174081</answer>"]}
+{"id": "calibration_00130", "tier": "t1_add_sub_2d", "expression": "54 + 24", "ground_truth": 78, "completions": ["<answer>78</answer>"]}
+{"id": "calibration_00131", "tier": "t3_mul_2x2", "expression": "18 * 98", "ground_truth": 1764, "completions": ["<answer>1764</answer>"]}
+{"id": "calibration_00132", "tier": "t2_mul_2x1_add3", "expression": "84 * 3", "ground_truth": 252, "completions": ["<answer>252</answer>"]}
+{"id": "calibration_00133", "tier": "t4_mixed_2step", "expression": "(52 * 27) + 372", "ground_truth": 1776, "completions": ["<answer> 52 * 27 + 372 = 1364 </answer>"]}
+{"id": "calibration_00134", "tier": "t5_mul_3x3", "expression": "298 * 509", "ground_truth": 151682, "completions": ["<answer>156,  902</answer>"]}
+{"id": "calibration_00135", "tier": "t5_mul_3x3", "expression": "441 * 902", "ground_truth": 397782, "completions": ["<answer>441 * 902 = 397, 902</answer>"]}
+{"id": "calibration_00136", "tier": "t5_mul_3x3", "expression": "305 * 937", "ground_truth": 285785, "completions": ["<answer>285, 005</answer>"]}
+{"id": "calibration_00137", "tier": "t3_mul_2x2", "expression": "64 * 74", "ground_truth": 4736, "completions": ["<answer>4736</answer>"]}
+{"id": "calibration_00138", "tier": "t3_mul_2x2", "expression": "36 * 49", "ground_truth": 1764, "completions": ["<answer>1764</answer>"]}
+{"id": "calibration_00139", "tier": "t4_mixed_2step", "expression": "358 * 18", "ground_truth": 6444, "completions": ["<answer>6444</answer>"]}
+{"id": "calibration_00140", "tier": "t1_add_sub_2d", "expression": "39 + 98", "ground_truth": 137, "completions": ["<answer>137</answer>"]}
+{"id": "calibration_00141", "tier": "t1_add_sub_2d", "expression": "11 - 31", "ground_truth": -20, "completions": ["<answer>7</answer>"]}
+{"id": "calibration_00142", "tier": "t3_mul_2x2", "expression": "24 * 19", "ground_truth": 456, "completions": ["<answer>456</answer>"]}
+{"id": "calibration_00143", "tier": "t2_mul_2x1_add3", "expression": "31 - 59 - 32", "ground_truth": -60, "completions": ["<answer> -10 </answer>"]}
+{"id": "calibration_00144", "tier": "t3_mul_2x2", "expression": "95 * 94", "ground_truth": 8930, "completions": ["<answer>8910</answer>"]}
+{"id": "calibration_00145", "tier": "t1_add_sub_2d", "expression": "51 + 62", "ground_truth": 113, "completions": ["<answer>113</answer>"]}
+{"id": "calibration_00146", "tier": "t1_add_sub_2d", "expression": "80 + 64", "ground_truth": 144, "completions": ["<answer>84</answer>"]}
+{"id": "calibration_00147", "tier": "t3_mul_2x2", "expression": "61 * 45", "ground_truth": 2745, "completions": ["<answer>2715</answer>"]}
+{"id": "calibration_00148", "tier": "t5_mul_3x3", "expression": "492 * 994", "ground_truth": 489048, "completions": ["<answer>487,  968</answer>"]}
+{"id": "calibration_00149", "tier": "t4_mixed_2step", "expression": "236 * 56", "ground_truth": 13216, "completions": ["<answer>13136</answer>"]}
