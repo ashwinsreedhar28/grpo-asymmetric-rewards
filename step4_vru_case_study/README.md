@@ -19,20 +19,24 @@ never waits at all and does no better than always classifying at 0.5 s. The deci
 and e-scooter riders. Telling them apart matters for driver assistance because they move at different speeds and
 behave differently.
 
-**The radar.** A commercial off-the-shelf (COTS) 77 GHz automotive radar, *[make / model: to be added]*, mounted
-stationary at the roadside for this dataset. It sends short frequency sweeps (FMCW chirps) and measures, for every
-reflection, its distance (range), its speed toward or away from the radar (radial velocity, from the Doppler shift)
-and its direction (azimuth, from the phase differences across its receive antennas). Numbers below are read from the
-stored data:
+**The radar.** A commercial off-the-shelf (COTS) 77 GHz automotive radar, the smartmicro DRVEGRD 152 ([data
+sheet](https://www.smartmicro.com/fileadmin/media/Partner_Zone/Automotive_Radar/DRVEGRD_152_Automotive_Datasheet.pdf)),
+in its medium-range mode, mounted at a fixed roadside position 0.55 m above the ground. It sends short frequency sweeps
+(FMCW chirps) and measures, for every reflection, its distance (range), its speed toward or away from the radar (radial
+velocity, from the Doppler shift) and its direction (azimuth, from the phase differences across its receive antennas).
+Besides its CAN object list, it streams the full range × Doppler × receiver "radar cube" over automotive Ethernet every
+frame, which is what the V-T graphs are built from. Parameters (classifier paper, Table 1; checked against the stored
+cubes):
 
 | | |
 |---|---|
-| carrier frequency | 77 GHz (wavelength 3.9 mm) |
-| receive channels | 8, spaced 6 mm |
-| field of view | ±45° in azimuth |
-| range | 200 bins of 0.33 m, 0–66 m |
-| radial velocity | 128 Doppler bins of 0.127 m/s (124 kept in the stored data): about −8 to +8 m/s |
-| update rate | ~16.6 frames per second (one range–Doppler–antenna "radar cube" per frame) |
+| carrier frequency | 77 GHz band (wavelength 3.9 mm) |
+| bandwidth | 450 MHz |
+| receive channels | 8 (uniform linear array, 6 mm spacing) |
+| field of view | 100° (±50° in azimuth) |
+| range | 200 bins of 0.33 m, up to 66 m (medium-range mode) |
+| radial velocity | 128 Doppler bins of 0.127 m/s, −8 to +8 m/s (the central 124 are used) |
+| chirp interval / frame period | 120 µs / 60.6 ms (16.5 frames per second) |
 
 **V-T graph (micro-Doppler signature).** Track one road user, and at every frame take the radar's Doppler spectrum at
 that user's range: how much reflected power arrives at each radial velocity. Stack these spectra over time and you get
@@ -51,9 +55,18 @@ V-T, not the position or the camera.
 
 ## Database
 
-Stationary-radar part of the Toyota / Purdue VRU micro-Doppler archive (batches 23–42: 1,074 recordings of a single
-pedestrian, bicyclist or e-scooter rider going straight or turning in front of a roadside radar, with synchronized
-camera and per-frame annotation of the road user's position). Available at: *[website link: to be added]*.
+The data come from the Toyota / Purdue VRU micro-Doppler collection, organized in a searchable database with web
+access: **https://in-engr-tasi02.it.purdue.edu/Toyota/**. Per the team's papers, the pedestrian micro-Doppler data
+set is available there for public use [1], and the bicyclist data set will be added on publication of [2].
+
+This step uses the stationary-radar part (batches 23–42): recordings of a single pedestrian, bicyclist or e-scooter
+rider on straight paths in eight directions or on curved paths with a 45° or 90° right turn, in a parking lot free of
+other moving objects, with a time-synchronized camera and per-frame annotation of the road user. The classifier paper
+counts 1,055 such recordings; the split used here has the 1,028 that have windows inside the analysis region.
+
+[1] S. Murali et al., "Pedestrian micro-Doppler signatures: Experimental analysis with 77 GHz automotive radar," IEEE
+Intelligent Vehicles Symposium (IV), 2026, pp. 1511–1518, doi: 10.1109/IV66570.2026.11623980.
+[2] "Bicyclist micro-Doppler signatures and data set: Analysis with 77 GHz automotive radar," submitted to IEEE ITSC 2026.
 
 ## The classifier: training, validation and test
 
