@@ -13,11 +13,82 @@ classifying immediately (10.5% → 2.5% when waiting costs something, → 1.5% w
 never waits at all and does no better than always classifying at 0.5 s. The decisions it commits on are right only
 63–75% of the time, below the 5/6 break-even, which is the same weakened penalty as in Steps 1–3.
 
-## Setup
+## Background: radar, VRUs, V-T graphs and the classifier
 
-**Classifier (not trained here).** The pre-trained CNNs from the radar project, one per window length (0.5, 1, 1.5,
-2 s), each with 3 training seeds (probabilities averaged). They were trained on other recordings: every recording used
-here was held out from their training (the radar project's validation and test roles).
+**VRU.** A vulnerable road user: someone on the road without a vehicle's protection. Here: pedestrians, bicyclists
+and e-scooter riders. Telling them apart matters for driver assistance because they move at different speeds and
+behave differently.
+
+**The radar.** A commercial off-the-shelf (COTS) 77 GHz automotive radar, *[make / model: to be added]*, mounted
+stationary at the roadside for this dataset. It sends short frequency sweeps (FMCW chirps) and measures, for every
+reflection, its distance (range), its speed toward or away from the radar (radial velocity, from the Doppler shift)
+and its direction (azimuth, from the phase differences across its receive antennas). Numbers below are read from the
+stored data:
+
+| | |
+|---|---|
+| carrier frequency | 77 GHz (wavelength 3.9 mm) |
+| receive channels | 8, spaced 6 mm |
+| field of view | ±45° in azimuth |
+| range | 200 bins of 0.33 m, 0–66 m |
+| radial velocity | 128 Doppler bins of 0.127 m/s (124 kept in the stored data): about −8 to +8 m/s |
+| update rate | ~16.6 frames per second (one range–Doppler–antenna "radar cube" per frame) |
+
+**V-T graph (micro-Doppler signature).** Track one road user, and at every frame take the radar's Doppler spectrum at
+that user's range: how much reflected power arrives at each radial velocity. Stack these spectra over time and you get
+a velocity–time (V-T) graph — x = time, y = radial velocity, colour = reflected power. The body gives a bright line at
+the walking or riding speed; the parts that move relative to the body add a spread around it, the *micro-Doppler*:
+a pedestrian's swinging arms and legs make a wide, periodic spread; a bicycle's pedalling legs and wheel spokes a
+different one; an e-scooter rider stands still on the board, so the line is clean with little spread. These patterns
+are what the classifier learns. Speeds are radial: someone walking across the radar's line of sight (viewing angle
+near 90°) shows almost no Doppler, which is why crossing ("tangential") users are the hardest.
+
+![V-T samples](figures/fig_step4_vt_samples.png)
+
+**The classifier.** A small CNN takes a V-T window (0.5, 1, 1.5 or 2 s of data; 124 velocity bins × 32 time samples
+per second, power in dB) and outputs a probability for each of pedestrian, bicycle and e-scooter. It sees only the
+V-T, not the position or the camera.
+
+## Database
+
+Stationary-radar part of the Toyota / Purdue VRU micro-Doppler archive (batches 23–42: 1,074 recordings of a single
+pedestrian, bicyclist or e-scooter rider going straight or turning in front of a roadside radar, with synchronized
+camera and per-frame annotation of the road user's position). Available at: *[website link: to be added]*.
+
+## The classifier: training, validation and test
+
+Done in the radar project before this step; nothing here retrains it.
+
+- **Data.** V-T windows of every length, taken every 8 frames (~0.5 s) along each annotated track, inside the region
+  0–60 m and −10° to +30° azimuth. Each window is labelled with its own mean range, azimuth and viewing angle.
+- **Split (by recording, so no frame of a training window appears in validation or test):** 60 / 15 / 25 % of each
+  type's recordings — pedestrian 344 / 86 / 143, bicycle 167 / 42 / 70, e-scooter 106 / 26 / 44. The split balances
+  every range band (15 m), azimuth band (20°) and 15° viewing-angle band across the roles, and inside every
+  (range, azimuth, viewing) cell each role holds the same number of windows of each type.
+- **Windows per type** (train / validation / test): 0.5 s 1,329 / 292 / 524; 1 s 1,279 / 281 / 516; 1.5 s 1,223 /
+  273 / 491; 2 s 1,167 / 255 / 470.
+- **Training.** Four CNN designs (compact or multiscale, one network or one "specialist" per class) × four window
+  lengths × 3 random seeds. AdamW (lr 3e-4, weight decay 0.01), batch 32, 3-epoch warm-up then cosine decay, 20–60
+  epochs with early stopping (patience 12), gradient clipping 5. The kept checkpoint is the epoch with the best
+  validation macro F1.
+- **Model selection on validation**, per window length: 0.5 s Compact CNN (specialists), 1 s Compact CNN, 1.5 s and 2 s
+  Multiscale CNN (specialists). The four designs are within ~1 point of each other.
+- **Test results** (macro F1 over the three types, mean of 3 seeds; the test recordings were used only here):
+
+| window | 0.5 s | 1 s | 1.5 s | 2 s |
+|---|---|---|---|---|
+| macro F1 | 90.7 | 93.5 | 94.6 | 96.3 |
+| pedestrian F1 | 95.7 | 97.3 | 98.1 | 99.4 |
+| bicycle F1 | 87.3 | 91.9 | 93.2 | 94.8 |
+| e-scooter F1 | 89.1 | 91.2 | 92.6 | 94.7 |
+
+More data helps, and bicycles vs e-scooters is where it errs. That is the opening for Step 4: decide per moment
+whether the classifier has seen enough.
+
+## The RL problem: classify now or wait
+
+**Classifier.** The models above, one per window length, 3 seeds each (probabilities averaged). Every recording
+used here is from the validation or test role, so none was used to train them.
 
 **Decision moments.** 9,921 of them. Windows end every 8 radar frames (~0.5 s). A moment is a recording and the end
 frame e of its 0.5 s window; the 1, 1.5 and 2 s windows end at e + 8, e + 16 and e + 24, so each step adds 0.5 s of
@@ -87,6 +158,21 @@ Class-balanced, test moments; RL rows are the mean of 3 training seeds (sd ≤ 0
 
 ![rules](figures/fig_step4_rules.png)
 
+### How RL improves the classifier's decisions (before / after, waiting costs 0.1)
+
+| | classifier alone, decide at 0.5 s | classifier alone, decide at 2 s | **classifier + RL gate** (`none`) |
+|---|---|---|---|
+| pedestrian: wrong / decision time | 2.9% / 0.5 s | 0.9% / 2 s | **0.4% / 0.72 s** |
+| bicycle: wrong / decision time | 16.9% / 0.5 s | 9.2% / 2 s | **3.9% / 1.04 s** |
+| e-scooter: wrong / decision time | 11.8% / 0.5 s | 7.8% / 2 s | **3.1% / 0.97 s** |
+| reward (ped / bic / e-sc) | +0.83 / −0.01 / +0.29 | +0.64 / +0.15 / +0.23 | **+0.91 / +0.53 / +0.59** |
+
+The gate makes fewer mistakes than even waiting the full 2 s every time, while deciding in about half that time:
+it commits early on clear signatures and spends the extra data only where the classifier is unsure. The classifier
+itself is unchanged; the gain comes only from learning *when* to trust it.
+
+![improvement](figures/fig_step4_improvement.png)
+
 - **RL improves the process.** With `none`, RLOO or fixed scaling the gate learns, from rewards alone, to commit
   early on clear signatures and to wait (or abstain) on unclear ones. At w = 0.1 it decides in 0.89 s on average,
   wrong 2.5% of the time, against 10.5% when classifying at 0.5 s and 6.0% when always waiting 2 s, and it beats the
@@ -144,11 +230,13 @@ data/moments.npz        per moment: CNN class probabilities at 0.5/1/1.5/2 s (me
 data/results.json       every policy's test metrics (overall, class-balanced, per type), gate parameters per seed
 data/analysis.json      boundary accuracy, decision step, by VRU type and viewing band, what waiting fixes, examples
 data/curves.npz         training curves
+data/classifier_summary.json  the classifier's split counts and validation / test F1; before / after numbers
 ```
 
 ```bash
 python rl_gate.py      # from data/moments.npz: trains every rule x wait cost x seed (about a minute), writes results.json
 python report.py       # figures + analysis.json (the example V-T needs VRU_CLASSIFIER_DIR, see below)
+python figs_extra.py   # V-T samples, before / after figure, classifier_summary.json (needs VRU_CLASSIFIER_DIR)
 # data/moments.npz itself comes from the radar project's classifier and data (not in this repo):
 VRU_CLASSIFIER_DIR=<vru-radar-classifier/analysis/directvt_2026-11-27> python extract_moments.py
 ```
